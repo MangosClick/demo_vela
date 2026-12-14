@@ -1,4 +1,4 @@
-// Build site/*.html from src/views + src/data. Run: node tools/build.mjs
+// Build the site's *.html (repo root) from src/views + src/data. Run: node tools/build.mjs
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,7 +16,7 @@ const legal = readJson('legal.json');
 const page = (meta, body) => head(site, meta) + header(site, meta) + body + footer(site, meta) + modal(site, services) + foot();
 
 const write = (rel, html) => {
-  const out = join(root, 'site', rel);
+  const out = join(root, rel);
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, html);
   console.log('built', rel);

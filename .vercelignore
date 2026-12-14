@@ -1,0 +1,5 @@
+# Source and tooling stay in the repo but are not published on Vercel
+src/
+tools/
+.gitignore
+.vercelignore
