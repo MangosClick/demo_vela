@@ -1,0 +1,25 @@
+// Terms / Privacy page body.
+import { esc } from './lib.mjs';
+import { cta } from './sections.mjs';
+
+const block = (b, i) => `
+    <section class="l-block" aria-labelledby="l-${i}">
+      <p class="caption t-b2m" data-reveal="up">${esc(b.caption)}</p>
+      <div class="l-block__right">
+        <h2 class="l-block__title t-h2" id="l-${i}" data-split>${esc(b.title).replace(/\n/g, '<br>')}</h2>
+        <div class="l-block__text t-b1" data-reveal="sub">${b.paras.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+      </div>
+    </section>`;
+
+export const legalPage = (doc) => `
+<main id="main">
+<section class="l-hero" aria-labelledby="l-title" data-s-hero>
+  <div class="pad"><div class="container l-hero__wrap">
+    <h1 class="l-hero__title t-display" id="l-title" data-split="manual">${esc(doc.title)} <span class="t-display-serif">${esc(doc.serif)}</span></h1>
+    <p class="t-b1m" data-reveal="rise" data-hero-text>${esc(doc.updated)}</p>
+  </div></div>
+</section>
+<div class="l-body"><div class="pad"><div class="container l-body__wrap">${doc.blocks.map(block).join('')}
+</div></div></div>
+${cta()}
+</main>`;

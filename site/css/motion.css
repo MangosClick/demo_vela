@@ -1,0 +1,23 @@
+/* Pre-animation states. Only active while html.motion-ok is set (motion allowed + JS running).
+   JS adds .is-revealed when an element finishes, which drops these rules. */
+.motion-ok [data-intro="logo"]:not(.is-revealed) { opacity: 0; transform: translateY(-.75rem); }
+.motion-ok :is([data-intro="nav"], [data-intro="cta"]):not(.is-revealed) { opacity: 0; transform: translateY(-.5rem); }
+
+.motion-ok [data-split]:not(.is-split) { opacity: 0; }
+
+.motion-ok :is([data-reveal="up"], [data-reveal="sub"]):not(.is-revealed) { opacity: 0; transform: translateY(1rem); }
+.motion-ok [data-reveal="text"]:not(.is-revealed) { opacity: 0; transform: translateY(1.5rem); }
+.motion-ok [data-reveal="rise"]:not(.is-revealed) { opacity: 0; transform: translateY(1.25rem); }
+.motion-ok [data-reveal="icon"]:not(.is-revealed) { opacity: 0; transform: scale(.6); }
+.motion-ok [data-reveal="img"]:not(.is-revealed) { transform: scale(.8); }
+.motion-ok [data-reveal="card"]:not(.is-revealed) { opacity: 0; transform: translateY(2.5rem) scale(.96); }
+.motion-ok [data-reveal="tcard"]:not(.is-revealed) { opacity: 0; transform: translateY(2rem); }
+.motion-ok [data-bg]:not(.is-revealed) { transform: scale(1.12); }
+
+/* Booking modal pieces start hidden only while the open timeline runs. */
+.motion-ok .modal.is-animating [data-modal-anim="card"] { opacity: 0; }
+
+/* Reduced motion: CSS hover/menu transitions snap instead of sliding (colour fades are kept short). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

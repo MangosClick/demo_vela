@@ -1,0 +1,65 @@
+// Sections shared by the home and service pages: testimonials, CTA.
+import { esc, img, bookBtn, stars, sliderNav } from './lib.mjs';
+
+const quoteCard = (q, caption) => `
+        <li class="testis__item">
+          <figure class="t-card" data-reveal="tcard">
+            <div class="t-card__inner">
+              <div class="t-card__head">${stars(q.stars)}
+                <blockquote class="t-b1"><p>“${esc(q.text)}”</p></blockquote>
+              </div>
+              <figcaption class="t-card__author">
+                ${img(`avatar-${q.avatar}.jpg`, '', { w: 80, h: 80, cls: 't-card__avatar' })}
+                <span class="t-card__name t-b2m">${esc(q.name)}</span>
+                <span class="t-cap">${esc(caption || q.caption)}</span>
+              </figcaption>
+            </div>
+          </figure>
+        </li>`;
+
+const photoCard = (file, alt, wide) => `
+        <li class="testis__item testis__item--img${wide ? ' testis__item--wide' : ''}" aria-hidden="true">
+          <div class="t-card" data-reveal="tcard">${img(file, alt, { w: wide ? 1400 : 700, h: 640 })}</div>
+        </li>`;
+
+/**
+ * @param {{title: string, serif: string, sub: string, quotes: object[], photos: [string,string][],
+ *   caption?: string, variant?: 'home'|'service'}} o
+ */
+export const testimonials = (o) => {
+  const service = o.variant === 'service';
+  const cards = o.quotes.map((q) => quoteCard(q, o.caption));
+  const [p1, p2] = o.photos;
+  // Home: wide photo, 5 quotes, photo. Service: wide photo, 4 quotes, photo, last quote.
+  const items = service
+    ? [photoCard(...p1, true), ...cards.slice(0, -1), photoCard(...p2, false), cards.at(-1)]
+    : [photoCard(...p1, true), ...cards, photoCard(...p2, false)];
+  return `
+<section class="testis${service ? ' testis--service' : ''}" aria-labelledby="testis-title" data-slider-wrap>
+  <div class="pad"><div class="container testis__wrap">
+    <div class="section-head">
+      <p class="caption t-b2m" data-reveal="up">Testimonials</p>
+      <div class="section-head__title testis__title">
+        <h2 class="t-h1" id="testis-title" data-split>${esc(o.title)}<br><span class="t-h1-serif">${esc(o.serif)}</span></h2>
+        <p class="section-head__sub t-b1" data-reveal="sub">${esc(o.sub)}</p>
+      </div>
+    </div>
+    <ul class="testis__list" data-testis-list>${items.join('')}
+    </ul>
+    ${sliderNav('testimonial')}
+  </div></div>
+  <div class="anchor" id="testimonials"></div>
+</section>`;
+};
+
+export const cta = () => `
+<section class="cta" aria-labelledby="cta-title" data-cta>
+  <div class="photo-bg" data-bg>${img('cta.jpg', '', { w: 2000, h: 1300 })}</div>
+  <div class="pad" style="height:100%"><div class="container cta__wrap">
+    <h2 class="cta__title t-display" id="cta-title" data-split="manual">Experience Dental Care, <span class="t-display-serif">Redefined.</span></h2>
+    <div class="cta__bottom">
+      <p class="t-b1" data-reveal="rise" data-cta-text>Take the first step towards a healthier, more confident you. Schedule your consultation today.</p>
+      ${bookBtn({ attrs: ' data-reveal="rise" data-cta-btn' })}
+    </div>
+  </div></div>
+</section>`;

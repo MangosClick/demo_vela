@@ -1,0 +1,97 @@
+/* Booking modal (native <dialog>). */
+.modal {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 2rem; border: 0; background: transparent; color: var(--white);
+}
+.modal[open] { display: flex; align-items: center; justify-content: center; }
+.modal::backdrop { background: transparent; }
+.modal__overlay { position: absolute; inset: 0; background: #0009; }
+.modal__box {
+  position: relative; z-index: 1; width: 100%; max-width: 87.5rem; height: 48.13rem; max-height: 90vh;
+  border-radius: var(--radius); overflow: hidden; background: var(--slate);
+}
+.modal__inner { display: flex; width: 100%; height: 100%; padding: .75rem 0 .75rem .75rem; }
+.modal__close-wrap { position: absolute; top: 2.5rem; right: 2.5rem; z-index: 2; }
+.modal__close {
+  display: flex; align-items: center; justify-content: center; width: 3rem; height: 3rem;
+  border: 1px solid var(--white-30); border-radius: 50%; background: var(--slate); color: var(--white);
+  transition: transform .3s, border-color .3s;
+}
+.modal__close svg { width: 1.5rem; height: 1.5rem; }
+.modal__sidebar { flex: none; width: 14.19rem; padding: 1.75rem 1.25rem; border-radius: .88rem; background: var(--white-10); overflow-y: auto; }
+.steps { display: flex; flex-direction: column; gap: .75rem; }
+.step { display: flex; align-items: center; gap: .5rem; opacity: .4; }
+.step.is-active, .step.is-done { opacity: 1; }
+.step__dot { display: flex; align-items: center; justify-content: center; flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--white); }
+.step__dot::after { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: #5e6166; }
+.step__label { font-size: .88rem; line-height: 1.4; font-weight: 500; }
+.step__divider { width: 1px; height: 5rem; margin-left: .75rem; background: var(--white-25); }
+.step.is-done + .step__divider { background: var(--white); }
+.modal__content { flex-grow: 1; padding: 1.75rem 2.5rem; overflow-y: auto; }
+.bform { display: flex; flex-direction: column; min-height: 100%; }
+.bform__step { display: none; flex-direction: column; flex-grow: 1; }
+.bform__step.is-current { display: flex; }
+.bform__title { margin-bottom: 5rem; }
+.bform__title--done { margin-bottom: 2rem; }
+.bform__group-label { margin-bottom: 2rem; font-size: var(--btn-size); line-height: var(--btn-lh); font-weight: 500; }
+.bform__field { display: flex; flex-direction: column; border: 0; margin: 0; padding: 0; min-width: 0; }
+.bform__field--services { margin-bottom: 1.5rem; }
+.bform__label { margin-bottom: .75rem; padding: 0; font-size: var(--cap-size); line-height: var(--cap-lh); font-weight: 400; }
+.bform__label--bold { font-weight: 500; }
+.options { display: flex; flex-wrap: wrap; gap: .25rem; }
+.option__input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.option {
+  display: flex; align-items: center; gap: 1rem; padding: .25rem 1.5rem .25rem .25rem;
+  border: 1px solid transparent; border-radius: .5rem; background: var(--gray-2); cursor: pointer;
+  font-size: var(--cap-size); line-height: var(--cap-lh); font-weight: 700; transition: border-color .3s, background-color .2s, color .2s;
+}
+.option__img { flex: none; width: 3.25rem; height: 3.25rem; border-radius: .38rem; overflow: hidden; background: #f3f3f3; }
+.option__input:checked + .option { background: var(--white); color: var(--slate); }
+.option__input:focus-visible + .option { outline: 2px solid var(--white); outline-offset: 2px; }
+.bform__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-bottom: 2rem; }
+.bform__input {
+  width: 100%; height: 3.25rem; padding: .63rem 1rem; border: 0; border-radius: .5rem;
+  background: var(--gray-3); color: var(--white); font: inherit;
+  font-size: var(--cap-size); line-height: var(--cap-lh); font-weight: 500; transition: background-color .2s;
+}
+.bform__input::placeholder { color: var(--white-80); }
+.bform__input:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+.bform__input--area { min-height: 8rem; padding-top: 1rem; resize: none; }
+.bform__input[aria-invalid="true"] { box-shadow: inset 0 0 0 1px #ff6b6b; }
+.bform__error { margin-top: .25rem; color: #ff8a8a; font-size: var(--cap-size); line-height: var(--cap-lh); }
+.bform__error:empty { display: none; }
+.bform__btns { display: flex; justify-content: flex-end; gap: .5rem; margin-top: auto; }
+.bform__text { margin-bottom: 2rem; color: var(--white-80); }
+.bform__footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: auto; }
+.bform__contact { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
+.bform__contact-title { display: flex; align-items: center; gap: .5rem; font-size: var(--btn-size); line-height: var(--btn-lh); }
+.bform__contact-title svg { width: 1.25rem; height: 1.25rem; }
+.bform__support { display: flex; flex-wrap: wrap; gap: .25rem; color: var(--white-80); font-size: 1rem; line-height: 1.4; }
+.bform__support a { display: inline-flex; overflow: hidden; color: var(--white); text-decoration: underline; }
+@media (hover: hover) and (pointer: fine) {
+  .modal__close:hover { transform: scale(.965); border-color: var(--white); }
+  .option:hover { border-color: var(--white); }
+  .bform__input:hover { background: #9ea2aa; }
+  .bform__input:hover::placeholder { color: var(--white); }
+}
+@media (max-width: 479px) {
+  .modal { height: 100svh; padding: 1.13rem .5rem; }
+  .modal__box { height: 100%; max-height: none; }
+  .modal__inner { padding: 0; }
+  .modal__close-wrap { top: 1rem; right: 1rem; }
+  .modal__close { width: 2.5rem; height: 2.5rem; }
+  .modal__close svg { width: 1.25rem; height: 1.25rem; }
+  .modal__sidebar { display: none; }
+  .modal__content { padding: 1.5rem 1rem; }
+  .bform__title { margin-bottom: 3rem; padding-right: 3rem; }
+  .bform__title--done, .bform__group-label { margin-bottom: 1.5rem; }
+  .bform__label { margin-bottom: .5rem; }
+  .bform__grid { display: flex; flex-direction: column; gap: .63rem; margin-bottom: 1.5rem; }
+  .bform__input { height: 3rem; padding-inline: .75rem; }
+  .bform__input--area { min-height: 6rem; }
+  .option { gap: .75rem; padding-right: 1rem; }
+  .option__img { width: 2.25rem; height: 2.25rem; }
+  .bform__btns { gap: .13rem; margin-top: auto; padding-top: 3rem; }
+  .bform__btns .btn { flex-grow: 1; }
+  .bform__footer { flex-direction: column; align-items: stretch; gap: 3rem; }
+}

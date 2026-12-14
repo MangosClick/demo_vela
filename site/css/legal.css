@@ -1,0 +1,17 @@
+/* Terms / Privacy pages. */
+.l-hero { color: var(--white); background: var(--dark); }
+.l-hero__wrap { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; padding-block: 10rem; text-align: center; }
+.l-hero__title .t-display-serif { display: block; }
+.l-body { color: var(--dark); }
+.l-body__wrap { display: flex; flex-direction: column; padding-block: 2.5rem; }
+.l-block { display: grid; grid-template-columns: 20.88rem 1fr; gap: 0 .5rem; align-items: start; padding-block: 2.5rem; }
+.l-block__right { display: flex; flex-direction: column; gap: 1.5rem; }
+.l-block__title { max-width: 58.63rem; }
+.l-block__text { display: flex; flex-direction: column; gap: .63rem; max-width: 47.5rem; color: var(--dark-80); }
+.l-block__text a { text-decoration: underline; text-decoration-color: #22232600; transition: text-decoration-color .2s, color .2s; }
+.l-block__text a:hover { color: var(--dark); text-decoration-color: var(--dark); }
+@media (max-width: 479px) {
+  .l-hero__wrap { align-items: flex-start; padding-block: 8rem 4rem; text-align: left; }
+  .l-block { grid-template-columns: 1fr; gap: 1rem; }
+  .l-block__title { font-size: 2rem; line-height: .96; letter-spacing: -.01rem; }
+}

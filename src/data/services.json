@@ -1,0 +1,745 @@
+[
+  {
+    "slug": "aesthetic-dentistry",
+    "num": "(01)",
+    "name": "Aesthetic dentistry",
+    "cardWord": "Aesthetic",
+    "cardSerif": "dentistry",
+    "cardDesc": "Is a harmonious combination of art, science and experience to create your perfect smile.",
+    "tagline": "Refined smiles, naturally beautiful",
+    "about": "Aesthetic dentistry focuses on enhancing the appearance of your smile while preserving its natural character",
+    "notes": [
+      "Use advanced digital planning, minimally invasive techniques, and high-quality materials for precise, personalized treatments.",
+      "Correct discoloration, uneven shapes, gaps, and worn teeth that affect the harmony of your smile.",
+      "We deliver a balanced, radiant smile that boosts confidence and looks completely natural."
+    ],
+    "noteTops": [
+      "",
+      "",
+      ""
+    ],
+    "stagesSerif": "smile transformation",
+    "stages": [
+      {
+        "title": "Consultation",
+        "text": "We evaluate your smile, listen to your goals, and define the best aesthetic approach for your needs."
+      },
+      {
+        "title": "Smile Design",
+        "text": "Using digital tools, we create a preview of your future smile, aligning proportions, shape, and color."
+      },
+      {
+        "title": "Preparation",
+        "text": "We gently prepare teeth when needed, preserving as much natural structure as possible."
+      },
+      {
+        "title": "Treatment",
+        "text": "Procedures such as whitening, veneers, or bonding are performed with precision and care."
+      },
+      {
+        "title": "Final Touch",
+        "text": "We refine details and ensure your new smile looks natural, balanced, and comfortable."
+      }
+    ],
+    "quotes": [
+      {
+        "text": "The surgical procedure was complex, but the doctors’ care made it smooth. Recovery was faster than expected, and the results are great.",
+        "name": "Nadia",
+        "avatar": 2,
+        "stars": 4.5
+      },
+      {
+        "text": "The implantation process was much easier than I expected. The result feels just like a real tooth — I can finally eat and smile without hesitation.",
+        "name": "Grace",
+        "avatar": 1,
+        "stars": 5
+      },
+      {
+        "text": "I was dreading my wisdom tooth extraction, but the entire procedure was quick and painless. I couldn’t believe how smooth everything went.",
+        "name": "Priya",
+        "avatar": 3,
+        "stars": 4.5
+      },
+      {
+        "text": "Getting braces was tough at first, but the support from the team made all the difference. After months of dedication, my smile is perfect, and I couldn’t be happier with the results.",
+        "name": "Isla",
+        "avatar": 5,
+        "stars": 5
+      },
+      {
+        "text": "The implantation process was much easier than I expected. The result feels just like a real tooth — I can finally eat and smile without hesitation.",
+        "name": "Chloe",
+        "avatar": 4,
+        "stars": 4.5
+      }
+    ],
+    "aboutLead": "Aesthetic",
+    "aboutSerif": [
+      "on enhancing the appearance"
+    ]
+  },
+  {
+    "slug": "veneers",
+    "num": "(02)",
+    "name": "Veneers",
+    "cardWord": "Veneers",
+    "cardSerif": "",
+    "cardDesc": "Elimination of aesthetic defects of the front teeth: correction of shape, color, elimination of gaps between the teeth.",
+    "tagline": "Natural beauty, perfectly refined",
+    "about": "Veneers are thin ceramic shells designed to enhance the shape, color, and symmetry of your teeth",
+    "notes": [
+      "Use digital smile design and high-quality ceramics for precise, natural-looking results.",
+      "Correct chips, discoloration, gaps, and uneven teeth with long-lasting aesthetic solutions.",
+      "Achieve a balanced, bright smile that blends seamlessly with your features."
+    ],
+    "noteTops": [
+      "top-70",
+      "top-170",
+      ""
+    ],
+    "stagesSerif": "Veneer Journey",
+    "stages": [
+      {
+        "title": "Consultation",
+        "text": "We assess your smile and define your aesthetic goals."
+      },
+      {
+        "title": "Planning",
+        "text": "Digital previews help visualize your future smile."
+      },
+      {
+        "title": "Preparation",
+        "text": "We gently prepare teeth when needed, preserving as much natural structure as possible."
+      },
+      {
+        "title": "Impression",
+        "text": "Accurate molds ensure a perfect fit."
+      },
+      {
+        "title": "Placement",
+        "text": "Veneers are carefully bonded for durability."
+      },
+      {
+        "title": "Result",
+        "text": "Your smile looks natural, refined, and confident."
+      }
+    ],
+    "quotes": [
+      {
+        "text": "My veneers look so natural that no one can tell—they just say I look more confident.",
+        "name": "Nadia",
+        "avatar": 2,
+        "stars": 4.5
+      },
+      {
+        "text": "The process was smooth and surprisingly comfortable from start to finish.",
+        "name": "Priya",
+        "avatar": 3,
+        "stars": 4.5
+      },
+      {
+        "text": "I finally love my smile in photos. Best decision I’ve made.",
+        "name": "Isla",
+        "avatar": 5,
+        "stars": 5
+      },
+      {
+        "text": "Everything was explained clearly, and the results exceeded expectations.",
+        "name": "Chloe",
+        "avatar": 4,
+        "stars": 4.5
+      },
+      {
+        "text": "A complete transformation without it feeling artificial.",
+        "name": "Grace",
+        "avatar": 1,
+        "stars": 5
+      }
+    ],
+    "aboutLead": "Veneers",
+    "aboutSerif": [
+      "enhance the shape, color, and symmetry"
+    ]
+  },
+  {
+    "slug": "wisdom-tooth-extraction",
+    "num": "(03)",
+    "name": "Wisdom Tooth Extraction",
+    "cardWord": "Wisdom tooth",
+    "cardSerif": "extraction",
+    "cardDesc": "Wisdom tooth extraction is not scary: doctors at Vela Dental offer professional help.",
+    "tagline": "Comfort first, stress-free care",
+    "about": "Wisdom tooth extraction is a routine surgical procedure to remove problematic or impacted teeth",
+    "notes": [
+      "Relieve pain, swelling, and pressure caused by impacted wisdom teeth.",
+      "Use modern anesthesia and precise techniques for a comfortable procedure.",
+      "Ensure fast healing and prevent future complications."
+    ],
+    "noteTops": [
+      "top-326",
+      "top-114",
+      ""
+    ],
+    "stagesSerif": "Extraction Process",
+    "stages": [
+      {
+        "title": "Examination",
+        "text": "We evaluate tooth position with imaging."
+      },
+      {
+        "title": "Planning",
+        "text": "Tailored removal approach is defined."
+      },
+      {
+        "title": "Anesthesia",
+        "text": "The area is fully numbed for comfort."
+      },
+      {
+        "title": "Removal",
+        "text": "The tooth is gently and efficiently extracted."
+      },
+      {
+        "title": "Recovery",
+        "text": "Post-care guidance supports healing."
+      },
+      {
+        "title": "Relief",
+        "text": "Pain is resolved and oral health restored."
+      }
+    ],
+    "quotes": [
+      {
+        "text": "I was nervous, but it was quick and completely painless.",
+        "name": "Nadia",
+        "avatar": 2,
+        "stars": 4.5
+      },
+      {
+        "text": "The recovery was easier than I expected.",
+        "name": "Priya",
+        "avatar": 3,
+        "stars": 4.5
+      },
+      {
+        "text": "No more pain—such a relief!",
+        "name": "Chloe",
+        "avatar": 4,
+        "stars": 4.5
+      },
+      {
+        "text": "Professional, calm, and very reassuring team.",
+        "name": "Isla",
+        "avatar": 5,
+        "stars": 5
+      },
+      {
+        "text": "Everything healed perfectly thanks to their guidance.",
+        "name": "Grace",
+        "avatar": 1,
+        "stars": 5
+      }
+    ],
+    "aboutLead": "Wisdom",
+    "aboutSerif": [
+      "remove problematic or impacted teeth"
+    ]
+  },
+  {
+    "slug": "implantation",
+    "num": "(04)",
+    "name": "Implantation",
+    "cardWord": "Implantation",
+    "cardSerif": "",
+    "cardDesc": "Solving the problem of missing one, several or all teeth. Maximum preservation of existing teeth.",
+    "tagline": "Strength, stability, confidence",
+    "about": "Dental implants replace missing teeth with durable, natural-looking solutions that restore function.",
+    "notes": [
+      "Use advanced imaging and precise placement techniques.",
+      "Replace missing teeth with stable, long-lasting implant solutions.",
+      "Restore chewing function and natural aesthetics."
+    ],
+    "noteTops": [
+      "top-110",
+      "top-276",
+      ""
+    ],
+    "stagesSerif": "Implant Journey",
+    "stages": [
+      {
+        "title": "Consultation",
+        "text": "We assess bone structure and suitability."
+      },
+      {
+        "title": "Planning",
+        "text": "A personalized implant plan is created."
+      },
+      {
+        "title": "Placement",
+        "text": "The implant is surgically inserted."
+      },
+      {
+        "title": "Healing",
+        "text": "Bone integrates with the implant securely."
+      },
+      {
+        "title": "Restoration",
+        "text": "A custom crown is attached."
+      },
+      {
+        "title": "Result",
+        "text": "A fully restored, natural-looking tooth."
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Feels just like my natural tooth-completely seamless.",
+        "name": "Nadia",
+        "avatar": 2,
+        "stars": 4.5
+      },
+      {
+        "text": "The process was long but absolutely worth it.",
+        "name": "Chloe",
+        "avatar": 4,
+        "stars": 4.5
+      },
+      {
+        "text": "I can eat normally again without worry.",
+        "name": "Priya",
+        "avatar": 3,
+        "stars": 4.5
+      },
+      {
+        "text": "Everything healed perfectly thanks to their guidance.",
+        "name": "Grace",
+        "avatar": 1,
+        "stars": 5
+      },
+      {
+        "text": "I regained my confidence thanks to implants.",
+        "name": "Isla",
+        "avatar": 5,
+        "stars": 5
+      }
+    ],
+    "aboutLead": "Dental",
+    "aboutSerif": [
+      "natural-looking solutions"
+    ]
+  },
+  {
+    "slug": "orthodontic-treatment",
+    "num": "(05)",
+    "name": "Orthodontic Treatment",
+    "cardWord": "Orthodontic",
+    "cardSerif": "treatment",
+    "cardDesc": "Solving problems of the maxillofacial skeleton (teeth alignment, bite correction, joint dysfunction).",
+    "tagline": "Balance, function, harmony",
+    "about": "Orthodontic treatment corrects misaligned teeth and bite issues for improved health and aesthetics.",
+    "notes": [
+      "Use modern orthodontic systems tailored to your lifestyle.",
+      "Correct crowding, spacing, and bite irregularities.",
+      "Improve both appearance and long-term oral health."
+    ],
+    "noteTops": [
+      "",
+      "top-170",
+      ""
+    ],
+    "stagesSerif": "Alignment Process",
+    "stages": [
+      {
+        "title": "Assessment",
+        "text": "We analyze bite and alignment."
+      },
+      {
+        "title": "Planning",
+        "text": "Customized correction plan is developed."
+      },
+      {
+        "title": "Appliance",
+        "text": "Braces or aligners are fitted."
+      },
+      {
+        "title": "Adjustment",
+        "text": "Regular visits guide progress."
+      },
+      {
+        "title": "Refinement",
+        "text": "Final corrections ensure precision."
+      },
+      {
+        "title": "Result",
+        "text": "Straight, balanced, healthy smile."
+      }
+    ],
+    "quotes": [
+      {
+        "text": "My teeth are finally straight — it changed everything.",
+        "name": "Nadia",
+        "avatar": 2,
+        "stars": 4.5
+      },
+      {
+        "text": "Comfortable process with clear progress.",
+        "name": "Chloe",
+        "avatar": 4,
+        "stars": 4.5
+      },
+      {
+        "text": "Worth every visit and every adjustment.",
+        "name": "Priya",
+        "avatar": 3,
+        "stars": 4.5
+      },
+      {
+        "text": "Professional guidance from start to finish.",
+        "name": "Isla",
+        "avatar": 5,
+        "stars": 5
+      },
+      {
+        "text": "I feel much more confident smiling now.",
+        "name": "Grace",
+        "avatar": 1,
+        "stars": 5
+      }
+    ],
+    "aboutLead": "Orthodontic",
+    "aboutSerif": [
+      "improved health and aesthetics."
+    ]
+  },
+  {
+    "slug": "professional-hygiene",
+    "num": "(06)",
+    "name": "Professional Hygiene",
+    "cardWord": "Professional",
+    "cardSerif": "hygiene",
+    "cardDesc": "Procedures designed to prevent the onset and progression of oral diseases.",
+    "tagline": "Freshness you can feel",
+    "about": "Professional hygiene removes plaque and tartar to maintain oral health and prevent disease.",
+    "notes": [
+      "Eliminate buildup that brushing alone cannot remove.",
+      "Use gentle ultrasonic and polishing techniques.",
+      "Maintain fresh breath and healthy gums."
+    ],
+    "noteTops": [
+      "top-20",
+      "top-326",
+      ""
+    ],
+    "stagesSerif": "Hygiene Session",
+    "stages": [
+      {
+        "title": "Checkup",
+        "text": "We assess oral health condition."
+      },
+      {
+        "title": "Scaling",
+        "text": "Plaque and tartar are removed."
+      },
+      {
+        "title": "Polishing",
+        "text": "Teeth are smoothed and cleaned."
+      },
+      {
+        "title": "Fluoride",
+        "text": "Enamel is strengthened and protected."
+      },
+      {
+        "title": "Advice",
+        "text": "Personalized care tips are provided."
+      },
+      {
+        "title": "Freshness",
+        "text": "Clean, healthy, refreshed smile."
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Quick, gentle, and very effective.",
+        "name": "Chloe",
+        "avatar": 4,
+        "stars": 4.5
+      },
+      {
+        "text": "My teeth feel incredibly clean and smooth.",
+        "name": "Nadia",
+        "avatar": 2,
+        "stars": 4.5
+      },
+      {
+        "text": "Noticeable difference right after the visit.",
+        "name": "Priya",
+        "avatar": 3,
+        "stars": 4.5
+      },
+      {
+        "text": "Great care and attention to detail.",
+        "name": "Isla",
+        "avatar": 5,
+        "stars": 5
+      },
+      {
+        "text": "I keep coming back regularly—it’s worth it.",
+        "name": "Grace",
+        "avatar": 1,
+        "stars": 5
+      }
+    ],
+    "aboutLead": "Professional",
+    "aboutSerif": [
+      "maintain oral health"
+    ]
+  },
+  {
+    "slug": "teeth-whitening",
+    "num": "(07)",
+    "name": "Teeth Whitening",
+    "cardWord": "Teeth",
+    "cardSerif": "whitening",
+    "cardDesc": "Hardware whitening, color improvement by 1-2 tones, and in-chair whitening systems.",
+    "tagline": "Radiance that stands out",
+    "about": "Teeth whitening safely lightens tooth color, enhancing brightness and overall smile appearance.",
+    "notes": [
+      "Remove stains caused by food, drinks, and aging.",
+      "Use safe, clinically approved whitening systems.",
+      "Achieve noticeable results in a short time."
+    ],
+    "noteTops": [
+      "top-42",
+      "top-257",
+      ""
+    ],
+    "stagesSerif": "Whitening Process",
+    "stages": [
+      {
+        "title": "Consultation",
+        "text": "We assess suitability and expectations."
+      },
+      {
+        "title": "Preparation",
+        "text": "Teeth are cleaned before treatment."
+      },
+      {
+        "title": "Protection",
+        "text": "Gums are shielded for safety."
+      },
+      {
+        "title": "Whitening",
+        "text": "Professional gel is applied."
+      },
+      {
+        "title": "Advice",
+        "text": "Results are monitored and adjusted."
+      },
+      {
+        "title": "Glow",
+        "text": "A visibly brighter, refreshed smile."
+      }
+    ],
+    "quotes": [
+      {
+        "text": "My smile is so much brighter—it’s amazing.",
+        "name": "Chloe",
+        "avatar": 4,
+        "stars": 4.5
+      },
+      {
+        "text": "Fast results with no sensitivity.",
+        "name": "Nadia",
+        "avatar": 2,
+        "stars": 4.5
+      },
+      {
+        "text": "Exactly the shade I wanted.",
+        "name": "Priya",
+        "avatar": 3,
+        "stars": 4.5
+      },
+      {
+        "text": "Safe and very professional process.",
+        "name": "Isla",
+        "avatar": 5,
+        "stars": 5
+      },
+      {
+        "text": "I feel more confident instantly.",
+        "name": "Grace",
+        "avatar": 1,
+        "stars": 5
+      }
+    ],
+    "aboutLead": "Teeth",
+    "aboutSerif": [
+      "overall smile appearance."
+    ]
+  },
+  {
+    "slug": "surgical-dentistry",
+    "num": "(08)",
+    "name": "Surgical Dentistry",
+    "cardWord": "Surgical",
+    "cardSerif": "dentistry",
+    "cardDesc": "The most modern methods of surgical dentistry. Tooth extraction. Treatment of bone loss.",
+    "tagline": "Precision, safety, expertise",
+    "about": "Surgical dentistry includes complex procedures to treat advanced dental conditions and restore health.",
+    "notes": [
+      "Use modern equipment and sterile techniques.",
+      "Address complex dental issues with surgical precision.",
+      "Ensure safe procedures and smooth recovery."
+    ],
+    "noteTops": [
+      "top-166",
+      "top-84",
+      ""
+    ],
+    "stagesSerif": "Surgical Care",
+    "stages": [
+      {
+        "title": "Diagnosis",
+        "text": "Detailed examination and imaging."
+      },
+      {
+        "title": "Planning",
+        "text": "A safe surgical strategy is created."
+      },
+      {
+        "title": "Preparation",
+        "text": "Patient readiness is ensured."
+      },
+      {
+        "title": "Procedure",
+        "text": "Surgery is performed with precision."
+      },
+      {
+        "title": "Recovery",
+        "text": "Healing is monitored carefully."
+      },
+      {
+        "title": "Outcome",
+        "text": "Restored health and function."
+      }
+    ],
+    "quotes": [
+      {
+        "text": "Everything was handled professionally and safely.",
+        "name": "Chloe",
+        "avatar": 4,
+        "stars": 4.5
+      },
+      {
+        "text": "I felt supported throughout the process.",
+        "name": "Nadia",
+        "avatar": 2,
+        "stars": 4.5
+      },
+      {
+        "text": "Smooth recovery with great follow-up care.",
+        "name": "Priya",
+        "avatar": 3,
+        "stars": 4.5
+      },
+      {
+        "text": "Highly skilled and reassuring team.",
+        "name": "Isla",
+        "avatar": 5,
+        "stars": 5
+      },
+      {
+        "text": "Excellent results after a complex procedure.",
+        "name": "Grace",
+        "avatar": 1,
+        "stars": 5
+      }
+    ],
+    "aboutLead": "Surgical",
+    "aboutSerif": [
+      "advanced dental conditions"
+    ]
+  },
+  {
+    "slug": "braces",
+    "num": "(09)",
+    "name": "Braces",
+    "cardWord": "Braces",
+    "cardSerif": "",
+    "cardDesc": "Sometimes miracles happen suddenly, but dental braces work wonders gradually.",
+    "tagline": "Confidence in every step",
+    "about": "Braces gradually align teeth and correct bite issues for long-term oral health.",
+    "notes": [
+      "Correct misalignment, crowding, and spacing issues.",
+      "Use modern, comfortable brace systems.",
+      "Deliver reliable and lasting results."
+    ],
+    "noteTops": [
+      "top-90",
+      "top-244",
+      ""
+    ],
+    "stagesSerif": "Braces Journey",
+    "stages": [
+      {
+        "title": "Consultation",
+        "text": "We assess alignment and needs."
+      },
+      {
+        "title": "Fitting",
+        "text": "Braces are applied carefully."
+      },
+      {
+        "title": "Adjustment",
+        "text": "Regular tightening ensures progress."
+      },
+      {
+        "title": "Monitoring",
+        "text": "Alignment is tracked over time."
+      },
+      {
+        "title": "Removal",
+        "text": "Braces are removed after correction."
+      },
+      {
+        "title": "Smile",
+        "text": "Straight, confident, lasting result."
+      }
+    ],
+    "quotes": [
+      {
+        "text": "The results were worth the journey.",
+        "name": "Chloe",
+        "avatar": 4,
+        "stars": 4.5
+      },
+      {
+        "text": "Much easier than I expected.",
+        "name": "Nadia",
+        "avatar": 2,
+        "stars": 4.5
+      },
+      {
+        "text": "I finally have the smile I wanted.",
+        "name": "Isla",
+        "avatar": 5,
+        "stars": 5
+      },
+      {
+        "text": "Great support during the entire process.",
+        "name": "Priya",
+        "avatar": 3,
+        "stars": 4.5
+      },
+      {
+        "text": "Professional and encouraging team.",
+        "name": "Grace",
+        "avatar": 1,
+        "stars": 5
+      }
+    ],
+    "aboutLead": "Braces",
+    "aboutSerif": [
+      "long-term oral health."
+    ]
+  }
+]

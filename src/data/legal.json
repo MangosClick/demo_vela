@@ -1,0 +1,110 @@
+{
+ "terms": {
+  "title": "Terms",
+  "serif": "and conditions",
+  "updated": "Last updated September 4, 2026",
+  "blocks": [
+   {
+    "caption": "Agreement",
+    "title": "Transforming Smiles\nwith Modern Treatments",
+    "paras": [
+     "By booking an appointment, visiting veladental.example, or otherwise using our services, you agree to be bound by these Terms & Conditions.",
+     "These terms apply in addition to, not in place of, any consent forms you sign in-clinic prior to treatment, and to every patient regardless of how the appointment was booked.",
+     "If you are booking on behalf of a minor or dependent, you confirm you have the authority to accept these terms on their behalf."
+    ]
+   },
+   {
+    "caption": "Our Services",
+    "title": "Real Dentistry,\nDelivered with Genuine Care",
+    "paras": [
+     "Vela Dental provides general and aesthetic dentistry, including consultations, cosmetic treatments, and routine care, delivered by licensed practitioners.",
+     "Information published on our website, including treatment descriptions and before/after imagery, is for general guidance only and does not replace an in-person clinical assessment.",
+     "You must provide accurate medical history and keep us updated on any changes. We reserve the right to decline or postpone treatment where it is not clinically appropriate."
+    ]
+   },
+   {
+    "caption": "Appointments",
+    "title": "Book with Confidence,\nCancel with Fair Notice",
+    "paras": [
+     "Appointments can be booked online, by phone, or in person. We ask for at least 48 hours' notice to reschedule or cancel.",
+     "Cancellations made with less notice, or missed appointments, may incur a fee up to the value of the reserved slot.",
+     "Repeated late cancellations may result in a non-refundable deposit being required to secure future bookings."
+    ]
+   },
+   {
+    "caption": "Payments",
+    "title": "Clear Fees, Confirmed\nBefore Any Treatment",
+    "paras": [
+     "Treatment fees are confirmed in writing before any procedure begins, and any changes to scope are re-quoted before we proceed.",
+     "Payment is due at the time of service unless a payment plan has been agreed in advance. We accept major cards and offer instalment plans through our finance partner for eligible treatments.",
+     "Insurance coverage varies by provider and plan, so please confirm your benefits with your insurer before booking. Refunds for cancelled treatments are issued to the original payment method within 10 business days."
+    ]
+   },
+   {
+    "caption": "Liability",
+    "title": "We Care for Accuracy,\nWithin Reasonable Limits",
+    "paras": [
+     "While we take care to ensure information on this website is accurate, Vela Dental makes no warranty as to its completeness.",
+     "Nothing in this section limits liability for clinical treatment, which is governed separately by your signed informed-consent documentation.",
+     "To the fullest extent permitted by law, Vela Dental is not liable for indirect or consequential loss arising from your use of this website."
+    ]
+   },
+   {
+    "caption": "Jurisdiction",
+    "title": "Governed by New York,\nWhere We Practice",
+    "paras": [
+     "These terms are governed by the laws of the State of New York, and any disputes arising under them are subject to the exclusive jurisdiction of the courts located in New York County.",
+     "If any provision of these terms is found unenforceable, the remaining provisions continue in full effect."
+    ]
+   },
+   {
+    "caption": "Updates",
+    "title": "Questions?\nOur Team is Here to Help",
+    "paras": [
+     "Reach our front-desk team any time at hello@veladental.example or +1 (555) 014-2290 , or visit us at 88 Harbor Row, New York, NY 10014.",
+     "Our front desk is open Monday–Saturday, 8am–6pm. For urgent clinical concerns outside these hours, please contact your treating practitioner directly."
+    ]
+   }
+  ]
+ },
+ "privacy": {
+  "title": "Privacy",
+  "serif": "Policy",
+  "updated": "Last updated September 4, 2026",
+  "blocks": [
+   {
+    "caption": "Collection",
+    "title": "What We Collect, and Why",
+    "paras": [
+     "When you visit our website, book an appointment, or become a patient, we collect information that helps us provide safe and effective care, including contact details, appointment history, medical and dental records, treatment notes, and payment information. We use this to schedule and confirm appointments, deliver the treatment you've asked for, process payments and insurance claims, and follow up on your care.",
+     "We only collect what we actually need, and we process it because it's necessary to provide your care or required under professional record-keeping rules.",
+     "From time to time we may use your contact details for appointment reminders or relevant updates. You can opt out any time by letting our front desk know."
+    ]
+   },
+   {
+    "caption": "Sharing",
+    "title": "Who We Share It With,\nand How Long",
+    "paras": [
+     "We share information only where it's genuinely necessary for your care or for running our practice, such as with dental laboratories preparing your restorations, specialists we refer you to, your insurance provider when processing a claim, and service providers who support our booking, payment, and IT systems under strict confidentiality agreements. We never sell your data to anyone.",
+     "We keep patient records for as long as required by New York dental-practice regulations, typically at least six years after your last visit, and our website uses cookies you can disable in your browser at any time."
+    ]
+   },
+   {
+    "caption": "Your Rights",
+    "title": "Your Rights, and How\nWe Protect Them",
+    "paras": [
+     "You have the right to ask what information we hold about you, request a copy of it, ask us to correct anything that's inaccurate, and request that we delete or restrict information we no longer need to keep. To exercise any of these rights, email hello@veladental.example and we'll respond within 30 days.",
+     "We protect your information with secure servers, encrypted connections, and restricted staff access, and where a patient is a minor, we apply these same protections with consent from a parent or guardian."
+    ]
+   },
+   {
+    "caption": "Contact",
+    "title": "Updates to This Policy",
+    "paras": [
+     "We may update this Privacy Policy from time to time to reflect changes in our practices or the law.",
+     "If you have questions about this policy or how we handle your information, reach out to hello@veladental.example or +1 (555) 014-2290 ."
+    ]
+   }
+  ]
+ }
+}
