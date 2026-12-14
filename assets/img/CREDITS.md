@@ -4,7 +4,7 @@ All photos are from Unsplash, used under the [Unsplash License](https://unsplash
 
 | File | Photo page | Photographer | Licence |
 |------|------------|--------------|---------|
-| hero.jpg | https://unsplash.com/photos/1AhGNGKuhR0 | Lesly Juarez | Unsplash License |
+| hero.jpg | https://unsplash.com/photos/Ecky4VA_iss | Ozkan Guner | Unsplash License |
 | cta.jpg | https://unsplash.com/photos/oOhTXx5mJqI | Rita Malçok | Unsplash License |
 | intro.jpg | https://unsplash.com/photos/yJsMOVwazRU | Kari Bjorn Photography | Unsplash License |
 | why-1.jpg | https://unsplash.com/photos/QA9fRIi6sFw | Caroline LM | Unsplash License |
