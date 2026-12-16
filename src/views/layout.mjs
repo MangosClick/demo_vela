@@ -1,5 +1,5 @@
 // Page shell: <head>, header + mobile menu, footer, booking dialog, scripts.
-import { esc, img, roll, bookBtn, btn, icon, wordmark, sprite } from './lib.mjs';
+import { esc, escBr, img, roll, bookBtn, btn, icon, wordmark, sprite, telHref, navHref } from './lib.mjs';
 
 const FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Inter+Tight:wght@400;500'
   + '&family=Instrument+Serif:ital@1&family=Playfair+Display:ital@1&display=swap';
@@ -12,33 +12,38 @@ const MOTION_GATE = `<script>(function(d){if(matchMedia('(prefers-reduced-motion
 const CSS = ['base', 'motion', 'home', 'service', 'modal', 'legal'];
 const JS = ['core', 'links', 'header', 'reveals', 'services', 'whyus', 'sliders', 'modal', 'service-hero'];
 
-export const head = (site, { title, desc, preload }) => `<!DOCTYPE html>
+/** `seo` is the page's own search appearance; site.seo fills any gap. */
+export const head = (site, { seo = {}, preload, siteUrl = '' }) => {
+  const title = seo.title || site.seo.title;
+  const desc = seo.description || site.seo.description;
+  const image = seo.image || site.seo.image;
+  return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title ? `${title} | ${site.brand}` : `${site.brand} | Your Smile, Our Commitment`)}</title>
+<title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta property="og:title" content="${esc(title || site.brand)}">
+<meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta name="theme-color" content="#222326">
+${image ? `<meta property="og:image" content="${esc(`${siteUrl.replace(/\/+$/, '')}${image.src}`)}">\n` : ''}<meta name="theme-color" content="#222326">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
-${preload ? `<link rel="preload" as="image" href="/assets/img/${preload}" fetchpriority="high">\n` : ''}${CSS.map((c) => `<link rel="stylesheet" href="/css/${c}.css">`).join('\n')}
+${preload ? `<link rel="preload" as="image" href="${esc(preload)}" fetchpriority="high">\n` : ''}${CSS.map((c) => `<link rel="stylesheet" href="/css/${c}.css">`).join('\n')}
 ${MOTION_GATE}
 </head>
 <body>
 ${sprite}
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="page">`;
+};
 
 export const header = (site, { home }) => {
-  const base = home ? '' : '/';
-  const links = site.nav.map(([label, href]) => `
-            <li data-intro="nav"><a class="nav__link" href="${base}${href}" data-roll>${roll(label)}</a></li>`).join('');
+  const links = site.nav.map(({ label, href }) => `
+            <li data-intro="nav"><a class="nav__link" href="${esc(navHref(href, { home }))}" data-roll>${roll(label)}</a></li>`).join('');
   return `
 <header class="header" data-header>
   <div class="nav">
@@ -48,7 +53,7 @@ export const header = (site, { home }) => {
       <nav class="nav__menu" id="site-menu" aria-label="Main">
         <ul class="nav__list">${links}
         </ul>
-        <div class="nav__cta" data-intro="cta">${bookBtn()}</div>
+        <div class="nav__cta" data-intro="cta">${bookBtn({ label: site.bookLabel })}</div>
       </nav>
       <button type="button" class="burger" data-intro="cta" data-burger aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
         ${icon('burger', 'burger__open')}${icon('close', 'burger__close')}
@@ -59,8 +64,12 @@ export const header = (site, { home }) => {
 };
 
 export const footer = (site, { home }) => {
-  const base = home ? '' : '/';
-  const link = (label, href) => `<li><a class="footer__link" href="${href}" data-roll>${roll(label)}</a></li>`;
+  const link = (label, href) => `<li><a class="footer__link" href="${esc(href)}" data-roll>${roll(label)}</a></li>`;
+  const note = site.footerNote
+    ? `
+        <span class="footer__dot" aria-hidden="true"></span>
+        <p>${esc(site.footerNote)}</p>`
+    : '';
   return `
 <footer class="footer">
   <div class="pad"><div class="container footer__wrap">
@@ -71,22 +80,20 @@ export const footer = (site, { home }) => {
     <div class="footer__nav">
       <nav class="footer__col" aria-label="Footer">
         <p class="t-b1m">Menu</p>
-        <ul class="footer__list">${site.nav.map(([l, h]) => link(l, base + h)).join('')}</ul>
+        <ul class="footer__list">${site.nav.map(({ label, href }) => link(label, navHref(href, { home }))).join('')}</ul>
       </nav>
       <div class="footer__col">
         <p class="t-b1m">Contact Us</p>
         <ul class="footer__list">
           ${link(site.email, `mailto:${site.email}`)}
-          ${link(site.phone, `tel:${site.phoneHref}`)}
+          ${link(site.phone, `tel:${telHref(site.phone)}`)}
           <li><p class="footer__link">${esc(site.address)}</p></li>
         </ul>
       </div>
     </div>
     <div class="footer__bottom">
       <div class="footer__rights t-b1">
-        <p>© <span data-year>2026</span> ${esc(site.brand)}. All rights reserved.</p>
-        <span class="footer__dot" aria-hidden="true"></span>
-        <p>Demo site. Not a real practice.</p>
+        <p>© <span data-year>${new Date().getFullYear()}</span> ${esc(site.brand)}. All rights reserved.</p>${note}
       </div>
       <ul class="footer__legal">${link('Terms', '/terms/')}${link('Privacy', '/privacy/')}</ul>
     </div>
@@ -94,13 +101,17 @@ export const footer = (site, { home }) => {
 </footer>`;
 };
 
-const option = (group, value, label, imgFile, alt) => `
-          <input class="option__input" type="radio" id="${group}-${value}" name="${group}" value="${value}">
-          <label class="option" for="${group}-${value}" data-modal-anim="card">
-            <span class="option__img">${img(imgFile, alt, { w: 120, h: 120 })}</span>${esc(label)}
+const option = (group, value, label, image) => `
+          <input class="option__input" type="radio" id="${group}-${esc(value)}" name="${group}" value="${esc(value)}">
+          <label class="option" for="${group}-${esc(value)}" data-modal-anim="card">
+            <span class="option__img">${img(image, { w: 120, h: 120, alt: '' })}</span>${esc(label)}
           </label>`;
 
-export const modal = (site, services) => `
+const bookingTitle = (b) => `${esc(b.title)} <span class="t-h1-serif">${esc(b.titleSerif)}</span>`;
+
+export const modal = (site, services, team) => {
+  const b = site.booking;
+  return `
 <dialog class="modal" id="booking" aria-labelledby="booking-title" data-modal>
   <div class="modal__overlay" data-modal-close></div>
   <div class="modal__box" data-modal-anim="box">
@@ -120,22 +131,22 @@ export const modal = (site, services) => `
       <div class="modal__content">
         <form class="bform" data-booking-form novalidate>
           <section class="bform__step is-current" data-step="1">
-            <h2 class="bform__title t-h1" id="booking-title" data-modal-anim="title">Book an <span class="t-h1-serif">Appointment</span></h2>
+            <h2 class="bform__title t-h1" id="booking-title" data-modal-anim="title">${bookingTitle(b)}</h2>
             <p class="bform__group-label" data-modal-anim="item">Select service</p>
             <fieldset class="bform__field bform__field--services">
               <legend class="bform__label" data-modal-anim="item">Treatment*</legend>
-              <div class="options">${services.map((s) => option('treatment', s.slug, s.name, `svc-${s.slug}.jpg`, '')).join('')}
+              <div class="options">${services.map((s) => option('treatment', s.slug, s.name, s.image)).join('')}
               </div>
             </fieldset>
             <fieldset class="bform__field">
               <legend class="bform__label" data-modal-anim="item">Doctor*</legend>
-              <div class="options">${site.doctors.map((d) => option('doctor', d.slug, `Dr. ${d.first}`, `doc-${d.slug}.jpg`, '')).join('')}
+              <div class="options">${team.map((d) => option('doctor', d.slug, `Dr. ${d.first}`, d.photo)).join('')}
               </div>
             </fieldset>
             <div class="bform__btns" data-modal-anim="item">${btn('Next', 'type="button" data-next disabled')}</div>
           </section>
           <section class="bform__step" data-step="2">
-            <h2 class="bform__title t-h1">Book an <span class="t-h1-serif">Appointment</span></h2>
+            <h2 class="bform__title t-h1">${bookingTitle(b)}</h2>
             <p class="bform__group-label">Contact details</p>
             <div class="bform__grid">
               <div class="bform__field"><label class="bform__label bform__label--bold" for="b-name">Name*</label>
@@ -153,14 +164,14 @@ export const modal = (site, services) => `
             <div class="bform__btns">${btn('Back', 'type="button" data-back', 'btn--ghost')}${btn('Next', 'type="submit"')}</div>
           </section>
           <section class="bform__step" data-step="3">
-            <h2 class="bform__title bform__title--done t-h1" tabindex="-1">Booking <span class="t-h1-serif">Confirmed!</span></h2>
-            <p class="bform__text t-b1">Thank you for booking with us.<br>We will contact you shortly.</p>
-            <p class="bform__text t-cap">This is a demo: nothing was sent.</p>
+            <h2 class="bform__title bform__title--done t-h1" tabindex="-1">${esc(b.confirmTitle)} <span class="t-h1-serif">${esc(b.confirmSerif)}</span></h2>
+            <p class="bform__text t-b1">${escBr(b.confirmText)}</p>${b.demoNote ? `
+            <p class="bform__text t-cap">${esc(b.demoNote)}</p>` : ''}
             <div class="bform__footer">
               <div class="bform__contact">
-                <p class="bform__contact-title">${icon('help')}Questions?</p>
-                <p class="bform__support">We’re here to help, contact us any time at
-                  <a href="mailto:${site.support}" data-roll>${roll(site.support)}</a></p>
+                <p class="bform__contact-title">${icon('help')}${esc(b.helpTitle)}</p>
+                <p class="bform__support">${esc(b.helpText)}
+                  <a href="${esc(`mailto:${site.support}`)}" data-roll>${roll(site.support)}</a></p>
               </div>
               ${btn('Back Home', 'type="button" data-modal-close')}
             </div>
@@ -170,6 +181,7 @@ export const modal = (site, services) => `
     </div>
   </div>
 </dialog>`;
+};
 
 export const foot = () => `
 </div>

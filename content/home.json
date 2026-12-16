@@ -1,0 +1,184 @@
+{
+  "seo": {
+    "title": "Vela Dental | Your Smile, Our Commitment",
+    "description": "Vela Dental: professional dental care that ensures your comfort and well-being. Book an appointment today."
+  },
+  "hero": {
+    "title": "Your Smile,\nOur Commitment",
+    "titleSerif": "to Excellence",
+    "text": "Professional dental care that ensures your comfort and well-being. Schedule an appointment with us today!",
+    "image": {
+      "src": "/assets/img/hero.jpg",
+      "alt": "",
+      "height": 1333,
+      "width": 2000
+    }
+  },
+  "intro": {
+    "eyebrow": "About",
+    "heading": {
+      "text": "At Vela Dental, we are dedicated to providing exceptional dental care in a warm, welcoming environment. Our experienced team uses the latest technology to offer a range of treatments.",
+      "lead": "At Vela Dental, we are dedicated to",
+      "serif": [
+        "dental care in a warm,",
+        "to offer a range of treatments."
+      ]
+    },
+    "text": "We offer top-tier dental care in a welcoming space, using advanced technology for tailored treatments that prioritize your smile.",
+    "image": {
+      "src": "/assets/img/intro.jpg",
+      "alt": "Close-up of a smiling woman with closed eyes touching her cheek.",
+      "height": 933,
+      "width": 1400
+    }
+  },
+  "services": {
+    "eyebrow": "Services",
+    "title": "Transforming Smiles with",
+    "titleSerif": "Modern Treatments",
+    "sub": "Whether you're in need of a routine check-up, a cosmetic enhancement, or emergency care, we have the expertise and technology to give you the best possible care."
+  },
+  "why": {
+    "eyebrow": "Why us?",
+    "titleSerif": "Expert Solutions",
+    "title": "with a Touch of Innovation",
+    "sub": "Choosing the right dental clinic is important.\nThese are the reasons we stand out.",
+    "cards": [
+      {
+        "title": "Experienced Professionals",
+        "text": "Our skilled team brings years of experience and the latest advancements to deliver effective, innovative dental care for a confident smile.",
+        "label": "Precision & Trust",
+        "image": {
+          "src": "/assets/img/why-1.jpg",
+          "alt": "Two smiling dentists in white coats standing side by side.",
+          "height": 825,
+          "width": 1100
+        }
+      },
+      {
+        "title": "State-of-the-Art Technology",
+        "text": "We utilize the latest advancements and state-of-the-art technology to ensure accurate diagnostics and effective treatments for optimal patient care.",
+        "label": "Cutting-Edge Perfection",
+        "image": {
+          "src": "/assets/img/why-2.jpg",
+          "alt": "Dentist reviewing a dental X-ray on a screen.",
+          "height": 825,
+          "width": 1100
+        }
+      },
+      {
+        "title": "Comfort-Focused Care",
+        "text": "Gentle techniques, clear explanations and a calm, unhurried pace mean every visit feels easy, from a routine check-up to complex treatment.",
+        "label": "Smiles with Ease",
+        "image": {
+          "src": "/assets/img/why-3.jpg",
+          "alt": "Dentist examining a patient with modern equipment.",
+          "height": 825,
+          "width": 1100
+        }
+      },
+      {
+        "title": "Patient-Centered Approach",
+        "text": "Your health and satisfaction are our top priority. We take the time to listen to your concerns and tailor our treatments to your needs.",
+        "label": "Focused on You",
+        "image": {
+          "src": "/assets/img/why-4.jpg",
+          "alt": "Smiling patient in a dental chair.",
+          "height": 778,
+          "width": 1100
+        }
+      }
+    ]
+  },
+  "testimonials": {
+    "eyebrow": "Testimonials",
+    "title": "Behind Every Smile",
+    "serif": "There’s a Story",
+    "sub": "Comfort. Trust. Results. That’s what our patients talk about, and we’re honored to share their words.",
+    "quotes": [
+      {
+        "text": "The implantation process was much easier than I expected. The result feels just like a real tooth. I can finally eat and smile without hesitation.",
+        "name": "Grace",
+        "caption": "Implantation",
+        "stars": 5,
+        "avatar": {
+          "src": "/assets/img/avatar-1.jpg",
+          "alt": "",
+          "height": 160,
+          "width": 160
+        }
+      },
+      {
+        "text": "The surgical procedure was complex, but the doctors’ care made it smooth. Recovery was faster than expected, and the results are great.",
+        "name": "Nadia",
+        "caption": "Surgical dentistry",
+        "stars": 4.5,
+        "avatar": {
+          "src": "/assets/img/avatar-2.jpg",
+          "alt": "",
+          "height": 160,
+          "width": 160
+        }
+      },
+      {
+        "text": "I was dreading my wisdom tooth extraction, but the entire procedure was quick and painless. I couldn’t believe how smooth everything went.",
+        "name": "Priya",
+        "caption": "Wisdom tooth extraction",
+        "stars": 4.5,
+        "avatar": {
+          "src": "/assets/img/avatar-3.jpg",
+          "alt": "",
+          "height": 160,
+          "width": 160
+        }
+      },
+      {
+        "text": "My veneers look incredibly natural and completely transformed my smile. The whole process was comfortable, and I couldn’t be happier with the result.",
+        "name": "Chloe",
+        "caption": "Veneers",
+        "stars": 4.5,
+        "avatar": {
+          "src": "/assets/img/avatar-4.jpg",
+          "alt": "",
+          "height": 160,
+          "width": 160
+        }
+      },
+      {
+        "text": "Getting braces was tough at first, but the support from the team made all the difference. After months of dedication, my smile is perfect, and I couldn’t be happier with the results.",
+        "name": "Isla",
+        "caption": "Braces",
+        "stars": 5,
+        "avatar": {
+          "src": "/assets/img/avatar-5.jpg",
+          "alt": "",
+          "height": 160,
+          "width": 160
+        }
+      }
+    ],
+    "photoWide": {
+      "src": "/assets/img/testi-1.jpg",
+      "alt": "Dentist examining a young patient’s teeth.",
+      "height": 933,
+      "width": 1400
+    },
+    "photoNarrow": {
+      "src": "/assets/img/testi-2.jpg",
+      "alt": "Smiling young woman with braces.",
+      "height": 733,
+      "width": 1100
+    }
+  },
+  "team": {
+    "eyebrow": "Team",
+    "heading": {
+      "text": "Our team of skilled professionals is committed to providing you with personalized, high-quality dental care.",
+      "lead": "Our team",
+      "serif": [
+        "skilled professionals",
+        "personalized, high-quality"
+      ]
+    }
+  }
+}

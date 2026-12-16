@@ -1,0 +1,16 @@
+{
+  "name": "vela-dental-site",
+  "private": true,
+  "description": "Vela Dental website. Pages are generated from content/*.json, which the CMS edits.",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "validate": "node tools/validate.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ajv": "8.20.0"
+  }
+}

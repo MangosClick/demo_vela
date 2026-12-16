@@ -1,17 +1,61 @@
 // Shared view helpers: escaping, char-roll labels, buttons, icons, stars.
-export const esc = (s) => String(s)
+// Every content value goes through esc() (text and double-quoted attributes alike).
+export const esc = (s) => String(s ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-export const img = (file, alt, { w = 1200, h = 900, cls = 'cover', lazy = true, extra = '' } = {}) =>
-  `<img class="${cls}" src="/assets/img/${file}" alt="${esc(alt)}" width="${w}" height="${h}"${lazy ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}${extra}>`;
+/** Escape first, then turn the editor's line breaks into <br>. */
+export const escBr = (s) => esc(s).replace(/\n/g, '<br>');
+
+/** Second line of defence behind content validation: site images only, no traversal. */
+const SAFE_IMAGE_SRC = /^\/assets\/img\/(?!.*\.\.)(?!.*\/\/)[A-Za-z0-9._~/-]+$/;
+
+/** Image from content ({ src, alt }); the template decides the layout size. `alt: ''` for decorative uses. */
+export const img = (image, { w = 1200, h = 900, cls = 'cover', lazy = true, extra = '', alt } = {}) => {
+  if (!SAFE_IMAGE_SRC.test(String(image?.src))) throw new Error(`Refusing image outside /assets/img/: ${image?.src}`);
+  return `<img class="${cls}" src="${esc(image.src)}" alt="${esc(alt ?? image.alt)}" width="${w}" height="${h}"${lazy ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}${extra}>`;
+};
+
+/**
+ * Heading with an indented opening (`lead`) and italic phrases (`serif`), rendered segment by segment:
+ * content never becomes markup or a String.replace pattern. If `lead` is not the start of `text`,
+ * the heading renders without the indent instead of failing.
+ */
+export function accentHeading({ text, lead = '', serif = [] }, { indentClass, serifClass }) {
+  const hasLead = lead !== '' && text.startsWith(lead);
+  const rest = hasLead ? text.slice(lead.length) : text;
+  const marks = serif
+    .map((phrase) => ({ phrase, at: phrase ? rest.indexOf(phrase) : -1 }))
+    .filter((m) => m.at >= 0)
+    .sort((a, b) => a.at - b.at);
+  let out = '';
+  let cursor = 0;
+  for (const { phrase, at } of marks) {
+    if (at < cursor) continue;
+    out += `${esc(rest.slice(cursor, at))}<span class="${serifClass}">${esc(phrase)}</span>`;
+    cursor = at + phrase.length;
+  }
+  out += esc(rest.slice(cursor));
+  return (hasLead ? `<span class="${indentClass}">${esc(lead)}</span>` : '') + out;
+}
+
+/** "tel:" value derived from the displayed phone number. */
+export const telHref = (phone) => String(phone).replace(/[^\d+]/g, '');
+
+/** Same-page anchors (#about) need "/" in front on inner pages; other links stay as they are. */
+export const navHref = (href, { home }) => {
+  const value = String(href);
+  // Second line of defence behind content validation: only page, section, https, mail and phone links.
+  if (!/^(?:#|\/(?![/\\])|https:\/\/|mailto:|tel:)/.test(value)) throw new Error(`Refusing unsafe link: ${value}`);
+  return !home && value.startsWith('#') ? `/${value}` : value;
+};
 
 /** Label whose characters roll on hover (desktop, fine pointer). */
 export const roll = (label) => `<span data-roll-text>${esc(label)}</span>`;
 
 /** "( Book an Appointment )" text button that opens the booking dialog. */
-export const bookBtn = ({ cls = '', attrs = '', treatment = '' } = {}) =>
-  `<button type="button" class="text-btn ${cls}" data-book${treatment ? ` data-book-treatment="${treatment}"` : ''} data-roll${attrs}>` +
-  `<span data-part aria-hidden="true">(</span><span data-part>${roll('Book an Appointment')}</span><span data-part aria-hidden="true">)</span></button>`;
+export const bookBtn = ({ label, cls = '', attrs = '', treatment = '' }) =>
+  `<button type="button" class="text-btn ${cls}" data-book${treatment ? ` data-book-treatment="${esc(treatment)}"` : ''} data-roll${attrs}>` +
+  `<span data-part aria-hidden="true">(</span><span data-part>${roll(label)}</span><span data-part aria-hidden="true">)</span></button>`;
 
 /** Bracketed modal button: "( Next )". */
 export const btn = (label, attrs = '', cls = '') =>
@@ -20,9 +64,10 @@ export const btn = (label, attrs = '', cls = '') =>
 export const icon = (id, cls = '') => `<svg class="${cls}" aria-hidden="true" focusable="false"><use href="#i-${id}"/></svg>`;
 
 export const stars = (n) => {
-  const full = Math.floor(n);
-  const parts = Array.from({ length: full }, () => icon('star')).join('') + (n % 1 ? icon('star-half') : '');
-  return `<div class="stars" role="img" aria-label="${n} out of 5 stars">${parts}</div>`;
+  const value = Math.min(5, Math.max(0, Number(n) || 0)); // never print the raw input
+  const full = Math.floor(value);
+  const parts = Array.from({ length: full }, () => icon('star')).join('') + (value % 1 ? icon('star-half') : '');
+  return `<div class="stars" role="img" aria-label="${value} out of 5 stars">${parts}</div>`;
 };
 
 /** Brand wordmark: a sail mark plus fixed-width lettering. */

@@ -1,0 +1,37 @@
+{
+  "cta": {
+    "title": "Experience Dental Care,",
+    "titleSerif": "Redefined.",
+    "text": "Take the first step towards a healthier, more confident you. Schedule your consultation today.",
+    "image": {
+      "src": "/assets/img/cta.jpg",
+      "alt": "",
+      "height": 1205,
+      "width": 1800
+    }
+  },
+  "servicePage": {
+    "aboutEyebrow": "About",
+    "stagesEyebrow": "Stages",
+    "stagesTitle": "Stages of your",
+    "stagesSub": "Clear, guided process ensures your journey to a perfect smile is comfortable, predictable, and tailored to you.",
+    "testimonials": {
+      "eyebrow": "Testimonials",
+      "title": "Real Stories",
+      "serif": "Real Confidence",
+      "sub": "Discover how our patients transformed their smiles and regained confidence through personalized aesthetic treatments.",
+      "photoWide": {
+        "src": "/assets/img/testi-svc-1.jpg",
+        "alt": "Close-up of a healthy, white smile.",
+        "height": 1024,
+        "width": 1400
+      },
+      "photoNarrow": {
+        "src": "/assets/img/testi-svc-2.jpg",
+        "alt": "Older man laughing warmly.",
+        "height": 826,
+        "width": 1100
+      }
+    }
+  }
+}

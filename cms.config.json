@@ -1,0 +1,372 @@
+{
+  "$comment": "Vela Dental (novadental, MangosClick/demo_vela). Everything the client can edit. Layout-only keys (num, noteTops) are not listed and are preserved untouched on save. See CMS/vela/docs/PLAN.md §2.4.",
+  "version": 1,
+  "site": {
+    "name": "Vela Dental",
+    "url": "https://demovela.vercel.app",
+    "timezone": "America/New_York",
+    "locale": "en"
+  },
+  "media": {
+    "allowedSrcPrefixes": ["/assets/img/"],
+    "maxWidth": 2400,
+    "variants": [640, 1280, 2400],
+    "maxUploadMB": 10,
+    "requireAlt": true
+  },
+  "sections": [
+    {
+      "id": "settings",
+      "label": "Practice details",
+      "icon": "settings",
+      "description": "Name, contact details, menu and booking messages used on every page.",
+      "kind": "single",
+      "file": "content/site.json",
+      "access": { "edit": ["owner", "editor", "agency"] },
+      "fields": [
+        { "name": "brand", "label": "Practice name", "type": "string", "required": true, "maxLength": 40, "ai": "off" },
+        { "name": "tagline", "label": "Tagline", "type": "string", "maxLength": 60, "help": "Shown in the footer under the logo.", "ai": "assist" },
+        { "name": "email", "label": "Main email", "type": "email", "required": true, "ai": "explicit" },
+        { "name": "support", "label": "Patient care email", "type": "email", "required": true, "help": "Shown after a patient books an appointment.", "ai": "explicit" },
+        { "name": "phone", "label": "Phone", "type": "tel", "required": true, "help": "The tap-to-call link is created automatically.", "ai": "explicit" },
+        { "name": "address", "label": "Address", "type": "string", "required": true, "maxLength": 80, "ai": "explicit" },
+        { "name": "nav", "label": "Menu links", "type": "list", "required": true, "minItems": 1, "maxItems": 7, "of": { "type": "link" }, "ai": "off" },
+        { "name": "bookLabel", "label": "Booking button text", "type": "string", "required": true, "maxLength": 30, "ai": "assist" },
+        { "name": "footerNote", "label": "Footer note", "type": "string", "maxLength": 80, "help": "Leave empty to hide it.", "ai": "off" },
+        {
+          "name": "booking", "label": "Booking window", "type": "object", "required": true,
+          "fields": [
+            { "name": "title", "label": "Title", "type": "string", "required": true, "maxLength": 30, "ai": "assist" },
+            { "name": "titleSerif", "label": "Title (italic part)", "type": "string", "required": true, "maxLength": 30, "ai": "assist" },
+            { "name": "confirmTitle", "label": "Confirmation title", "type": "string", "required": true, "maxLength": 30, "ai": "assist" },
+            { "name": "confirmSerif", "label": "Confirmation title (italic part)", "type": "string", "required": true, "maxLength": 30, "ai": "assist" },
+            { "name": "confirmText", "label": "Confirmation message", "type": "text", "required": true, "maxLength": 200, "help": "Press Enter for a line break.", "ai": "assist" },
+            { "name": "demoNote", "label": "Small print", "type": "string", "maxLength": 80, "ai": "off" },
+            { "name": "helpTitle", "label": "Help heading", "type": "string", "required": true, "maxLength": 30, "ai": "assist" },
+            { "name": "helpText", "label": "Help text", "type": "string", "required": true, "maxLength": 120, "help": "The patient care email is added after this text.", "ai": "assist" }
+          ]
+        },
+        {
+          "name": "seo", "label": "Default search appearance", "type": "object", "required": true,
+          "fields": [
+            { "name": "title", "label": "Title", "type": "string", "required": true, "maxLength": 60, "ai": "assist" },
+            { "name": "description", "label": "Description", "type": "text", "required": true, "maxLength": 160, "ai": "assist" },
+            { "name": "image", "label": "Share image", "type": "image", "aspect": "1.91:1" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "label": "Home page",
+      "icon": "home",
+      "description": "Every section of the home page, top to bottom.",
+      "kind": "single",
+      "file": "content/home.json",
+      "access": { "edit": ["owner", "editor", "agency"] },
+      "fields": [
+        {
+          "name": "seo", "label": "Search appearance", "type": "object", "required": true,
+          "fields": [
+            { "name": "title", "label": "Title", "type": "string", "required": true, "maxLength": 60, "ai": "assist" },
+            { "name": "description", "label": "Description", "type": "text", "required": true, "maxLength": 160, "ai": "assist" },
+            { "name": "image", "label": "Share image", "type": "image", "aspect": "1.91:1" }
+          ]
+        },
+        {
+          "name": "hero", "label": "Top banner", "type": "object", "required": true,
+          "fields": [
+            { "name": "title", "label": "Headline", "type": "text", "required": true, "maxLength": 80, "help": "Press Enter for a line break.", "ai": "assist" },
+            { "name": "titleSerif", "label": "Headline (italic ending)", "type": "string", "maxLength": 40, "ai": "assist" },
+            { "name": "text", "label": "Intro text", "type": "text", "required": true, "maxLength": 200, "ai": "assist" },
+            { "name": "image", "label": "Background photo", "type": "image", "required": true, "decorative": true, "aspect": "16:10", "minWidth": 1920 }
+          ]
+        },
+        {
+          "name": "intro", "label": "About", "type": "object", "required": true,
+          "fields": [
+            { "name": "eyebrow", "label": "Small label", "type": "string", "required": true, "maxLength": 20, "ai": "assist" },
+            {
+              "name": "heading", "label": "Heading", "type": "object", "required": true,
+              "fields": [
+                { "name": "text", "label": "Heading text", "type": "text", "required": true, "maxLength": 300, "ai": "assist" },
+                { "name": "lead", "label": "Indented opening words", "type": "string", "required": true, "maxLength": 80, "help": "Must be exactly the first words of the heading.", "ai": "assist" },
+                { "name": "serif", "label": "Italic phrases", "type": "list", "maxItems": 3, "of": { "type": "string", "maxLength": 60 }, "help": "Each phrase must appear word for word in the heading, after the opening words.", "ai": "assist" }
+              ],
+              "rules": [
+                { "type": "prefixOf", "field": "lead", "target": "text" },
+                { "type": "containedIn", "field": "serif", "target": "text", "afterField": "lead" }
+              ]
+            },
+            { "name": "text", "label": "Text", "type": "text", "required": true, "maxLength": 200, "ai": "assist" },
+            { "name": "image", "label": "Photo", "type": "image", "required": true }
+          ]
+        },
+        {
+          "name": "services", "label": "Services heading", "type": "object", "required": true,
+          "fields": [
+            { "name": "eyebrow", "label": "Small label", "type": "string", "required": true, "maxLength": 20, "ai": "assist" },
+            { "name": "title", "label": "Title", "type": "string", "required": true, "maxLength": 40, "ai": "assist" },
+            { "name": "titleSerif", "label": "Title (italic part)", "type": "string", "maxLength": 40, "ai": "assist" },
+            { "name": "sub", "label": "Subtitle", "type": "text", "maxLength": 260, "ai": "assist" }
+          ]
+        },
+        {
+          "name": "why", "label": "Why choose us", "type": "object", "required": true,
+          "fields": [
+            { "name": "eyebrow", "label": "Small label", "type": "string", "required": true, "maxLength": 20, "ai": "assist" },
+            { "name": "titleSerif", "label": "Title (italic first line)", "type": "string", "required": true, "maxLength": 40, "ai": "assist" },
+            { "name": "title", "label": "Title (second line)", "type": "string", "required": true, "maxLength": 40, "ai": "assist" },
+            { "name": "sub", "label": "Subtitle", "type": "text", "maxLength": 200, "help": "Press Enter for a line break.", "ai": "assist" },
+            {
+              "name": "cards", "label": "Reasons", "type": "list", "required": true, "minItems": 4, "maxItems": 4,
+              "help": "The layout shows exactly four reasons.",
+              "of": {
+                "type": "object",
+                "fields": [
+                  { "name": "title", "label": "Reason", "type": "string", "required": true, "maxLength": 40, "ai": "assist" },
+                  { "name": "text", "label": "Explanation", "type": "text", "required": true, "maxLength": 220, "ai": "assist" },
+                  { "name": "label", "label": "Short tag", "type": "string", "required": true, "maxLength": 30, "ai": "assist" },
+                  { "name": "image", "label": "Photo", "type": "image", "required": true }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "testimonials", "label": "Patient stories", "type": "object", "required": true,
+          "fields": [
+            { "name": "eyebrow", "label": "Small label", "type": "string", "required": true, "maxLength": 20, "ai": "assist" },
+            { "name": "title", "label": "Title", "type": "string", "required": true, "maxLength": 40, "ai": "assist" },
+            { "name": "serif", "label": "Title (italic second line)", "type": "string", "maxLength": 40, "ai": "assist" },
+            { "name": "sub", "label": "Subtitle", "type": "text", "maxLength": 200, "ai": "assist" },
+            {
+              "name": "quotes", "label": "Reviews", "type": "list", "required": true, "minItems": 5, "maxItems": 5,
+              "help": "Only real reviews from real patients, with their permission. The layout shows exactly five.",
+              "of": {
+                "type": "object",
+                "fields": [
+                  { "name": "text", "label": "Review", "type": "text", "required": true, "maxLength": 400, "ai": "off" },
+                  { "name": "name", "label": "Patient first name", "type": "string", "required": true, "maxLength": 30, "ai": "off" },
+                  { "name": "caption", "label": "Treatment", "type": "string", "required": true, "maxLength": 40, "ai": "off" },
+                  { "name": "stars", "label": "Stars", "type": "number", "required": true, "min": 1, "max": 5, "step": 0.5, "ai": "off" },
+                  { "name": "avatar", "label": "Patient photo", "type": "image", "required": true, "decorative": true, "aspect": "1:1" }
+                ]
+              }
+            },
+            { "name": "photoWide", "label": "Wide photo", "type": "image", "required": true },
+            { "name": "photoNarrow", "label": "Narrow photo", "type": "image", "required": true }
+          ]
+        },
+        {
+          "name": "team", "label": "Team heading", "type": "object", "required": true,
+          "fields": [
+            { "name": "eyebrow", "label": "Small label", "type": "string", "required": true, "maxLength": 20, "ai": "assist" },
+            {
+              "name": "heading", "label": "Heading", "type": "object", "required": true,
+              "fields": [
+                { "name": "text", "label": "Heading text", "type": "text", "required": true, "maxLength": 300, "ai": "assist" },
+                { "name": "lead", "label": "Indented opening words", "type": "string", "required": true, "maxLength": 80, "help": "Must be exactly the first words of the heading.", "ai": "assist" },
+                { "name": "serif", "label": "Italic phrases", "type": "list", "maxItems": 3, "of": { "type": "string", "maxLength": 60 }, "help": "Each phrase must appear word for word in the heading, after the opening words.", "ai": "assist" }
+              ],
+              "rules": [
+                { "type": "prefixOf", "field": "lead", "target": "text" },
+                { "type": "containedIn", "field": "serif", "target": "text", "afterField": "lead" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "label": "Dentists",
+      "icon": "users",
+      "description": "The team slider on the home page and the doctor choice in the booking window.",
+      "kind": "collection",
+      "file": "content/team.json",
+      "access": {
+        "edit": ["owner", "editor", "agency"],
+        "create": ["owner", "agency"],
+        "delete": ["owner", "agency"],
+        "reorder": ["owner", "editor", "agency"]
+      },
+      "item": { "labelField": "first", "keyField": "slug", "keyImmutable": true, "min": 1, "max": 12 },
+      "fields": [
+        { "name": "slug", "label": "ID", "type": "slug", "required": true, "readonlyAfterCreate": true, "help": "Set once; cannot be changed later." },
+        { "name": "first", "label": "Full name (without “Dr.”)", "type": "string", "required": true, "maxLength": 30, "ai": "off" },
+        { "name": "role", "label": "Role", "type": "string", "required": true, "maxLength": 40, "ai": "explicit" },
+        { "name": "spec", "label": "Specialities", "type": "list", "maxItems": 4, "of": { "type": "string", "required": true, "maxLength": 30 }, "ai": "explicit" },
+        { "name": "bio", "label": "Short bio", "type": "text", "required": true, "maxLength": 400, "ai": "assist" },
+        { "name": "photo", "label": "Portrait", "type": "image", "required": true, "aspect": "7:9", "minWidth": 700 }
+      ]
+    },
+    {
+      "id": "services",
+      "label": "Services",
+      "icon": "list",
+      "description": "Each service has its own page, a card on the home page and an option in the booking window.",
+      "kind": "collection",
+      "file": "content/services.json",
+      "access": {
+        "edit": ["owner", "editor", "agency"],
+        "create": [],
+        "delete": [],
+        "reorder": ["owner", "editor", "agency"]
+      },
+      "item": { "labelField": "name", "keyField": "slug", "keyImmutable": true, "min": 9, "max": 9 },
+      "fields": [
+        { "name": "slug", "label": "Page address", "type": "slug", "required": true, "readonlyAfterCreate": true, "help": "The page lives at /services/<address>/. It cannot be changed." },
+        { "name": "name", "label": "Service name", "type": "string", "required": true, "maxLength": 40, "ai": "assist" },
+        { "name": "cardWord", "label": "Card title", "type": "string", "required": true, "maxLength": 20, "ai": "assist" },
+        { "name": "cardSerif", "label": "Card title (italic part)", "type": "string", "maxLength": 20, "ai": "assist" },
+        { "name": "cardDesc", "label": "Card description", "type": "text", "required": true, "maxLength": 140, "ai": "assist" },
+        { "name": "tagline", "label": "Page tagline", "type": "string", "required": true, "maxLength": 60, "ai": "assist" },
+        { "name": "image", "label": "Main photo", "type": "image", "required": true, "help": "Used on the card, the service page and the booking window." },
+        { "name": "about", "label": "About this service", "type": "text", "required": true, "maxLength": 300, "ai": "assist" },
+        { "name": "aboutLead", "label": "About — indented opening words", "type": "string", "required": true, "maxLength": 60, "help": "Must be exactly the first words of “About this service”.", "ai": "assist" },
+        { "name": "aboutSerif", "label": "About — italic phrases", "type": "list", "maxItems": 3, "of": { "type": "string", "maxLength": 60 }, "help": "Each phrase must appear word for word in “About this service”.", "ai": "assist" },
+        { "name": "notes", "label": "Key points", "type": "list", "required": true, "minItems": 3, "maxItems": 3, "of": { "type": "text", "required": true, "maxLength": 200 }, "ai": "assist" },
+        { "name": "stagesSerif", "label": "Steps heading (italic part)", "type": "string", "required": true, "maxLength": 40, "ai": "assist" },
+        {
+          "name": "stages", "label": "Treatment steps", "type": "list", "required": true, "minItems": 5, "maxItems": 6,
+          "help": "The layout shows five or six steps.",
+          "of": {
+            "type": "object",
+            "fields": [
+              { "name": "title", "label": "Step", "type": "string", "required": true, "maxLength": 30, "ai": "assist" },
+              { "name": "text", "label": "Description", "type": "text", "required": true, "maxLength": 200, "ai": "assist" }
+            ]
+          }
+        },
+        {
+          "name": "quotes", "label": "Patient reviews", "type": "list", "required": true, "minItems": 5, "maxItems": 5,
+          "help": "Only real reviews from real patients, with their permission. The layout shows exactly five.",
+          "of": {
+            "type": "object",
+            "fields": [
+              { "name": "text", "label": "Review", "type": "text", "required": true, "maxLength": 400, "ai": "off" },
+              { "name": "name", "label": "Patient first name", "type": "string", "required": true, "maxLength": 30, "ai": "off" },
+              { "name": "stars", "label": "Stars", "type": "number", "required": true, "min": 1, "max": 5, "step": 0.5, "ai": "off" },
+              { "name": "avatar", "label": "Patient photo", "type": "image", "required": true, "decorative": true, "aspect": "1:1" }
+            ]
+          }
+        },
+        {
+          "name": "seo", "label": "Search appearance", "type": "object", "required": true,
+          "fields": [
+            { "name": "title", "label": "Title", "type": "string", "required": true, "maxLength": 60, "ai": "assist" },
+            { "name": "description", "label": "Description", "type": "text", "required": true, "maxLength": 160, "ai": "assist" }
+          ]
+        }
+      ],
+      "rules": [
+        { "type": "prefixOf", "field": "aboutLead", "target": "about" },
+        { "type": "containedIn", "field": "aboutSerif", "target": "about", "afterField": "aboutLead" }
+      ]
+    },
+    {
+      "id": "shared",
+      "label": "Shared sections",
+      "icon": "layers",
+      "description": "Sections repeated on several pages: the closing call to action and the service page headings.",
+      "kind": "single",
+      "file": "content/shared.json",
+      "access": { "edit": ["owner", "editor", "agency"] },
+      "fields": [
+        {
+          "name": "cta", "label": "Closing call to action", "type": "object", "required": true,
+          "fields": [
+            { "name": "title", "label": "Title", "type": "string", "required": true, "maxLength": 40, "ai": "assist" },
+            { "name": "titleSerif", "label": "Title (italic ending)", "type": "string", "maxLength": 30, "ai": "assist" },
+            { "name": "text", "label": "Text", "type": "text", "required": true, "maxLength": 200, "ai": "assist" },
+            { "name": "image", "label": "Background photo", "type": "image", "required": true, "decorative": true }
+          ]
+        },
+        {
+          "name": "servicePage", "label": "Service page headings", "type": "object", "required": true,
+          "fields": [
+            { "name": "aboutEyebrow", "label": "About label", "type": "string", "required": true, "maxLength": 20, "ai": "assist" },
+            { "name": "stagesEyebrow", "label": "Steps label", "type": "string", "required": true, "maxLength": 20, "ai": "assist" },
+            { "name": "stagesTitle", "label": "Steps title", "type": "string", "required": true, "maxLength": 30, "help": "Followed by each service's own italic ending.", "ai": "assist" },
+            { "name": "stagesSub", "label": "Steps subtitle", "type": "text", "maxLength": 200, "ai": "assist" },
+            {
+              "name": "testimonials", "label": "Patient stories", "type": "object", "required": true,
+              "fields": [
+                { "name": "eyebrow", "label": "Small label", "type": "string", "required": true, "maxLength": 20, "ai": "assist" },
+                { "name": "title", "label": "Title", "type": "string", "required": true, "maxLength": 40, "ai": "assist" },
+                { "name": "serif", "label": "Title (italic second line)", "type": "string", "maxLength": 40, "ai": "assist" },
+                { "name": "sub", "label": "Subtitle", "type": "text", "maxLength": 200, "ai": "assist" },
+                { "name": "photoWide", "label": "Wide photo", "type": "image", "required": true },
+                { "name": "photoNarrow", "label": "Narrow photo", "type": "image", "required": true }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legal",
+      "label": "Terms & Privacy",
+      "icon": "shield",
+      "description": "Legal pages. Owner only; have changes checked by your adviser.",
+      "kind": "single",
+      "file": "content/legal.json",
+      "access": { "edit": ["owner", "agency"] },
+      "fields": [
+        {
+          "name": "terms", "label": "Terms and Conditions", "type": "object", "required": true,
+          "fields": [
+            { "name": "title", "label": "Title", "type": "string", "required": true, "maxLength": 40, "ai": "off" },
+            { "name": "serif", "label": "Title (italic part)", "type": "string", "maxLength": 40, "ai": "off" },
+            { "name": "updated", "label": "Last updated line", "type": "string", "required": true, "maxLength": 60, "ai": "off" },
+            {
+              "name": "seo", "label": "Search appearance", "type": "object", "required": true,
+              "fields": [
+                { "name": "title", "label": "Title", "type": "string", "required": true, "maxLength": 60, "ai": "off" },
+                { "name": "description", "label": "Description", "type": "text", "required": true, "maxLength": 160, "ai": "off" }
+              ]
+            },
+            {
+              "name": "blocks", "label": "Sections", "type": "list", "required": true, "minItems": 1, "maxItems": 20,
+              "of": {
+                "type": "object",
+                "fields": [
+                  { "name": "caption", "label": "Small label", "type": "string", "maxLength": 30, "ai": "off" },
+                  { "name": "title", "label": "Heading", "type": "text", "required": true, "maxLength": 120, "help": "Press Enter for a line break.", "ai": "off" },
+                  { "name": "paras", "label": "Paragraphs", "type": "list", "required": true, "minItems": 1, "maxItems": 12, "of": { "type": "text", "required": true, "maxLength": 2000 }, "ai": "off" }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "privacy", "label": "Privacy Policy", "type": "object", "required": true,
+          "fields": [
+            { "name": "title", "label": "Title", "type": "string", "required": true, "maxLength": 40, "ai": "off" },
+            { "name": "serif", "label": "Title (italic part)", "type": "string", "maxLength": 40, "ai": "off" },
+            { "name": "updated", "label": "Last updated line", "type": "string", "required": true, "maxLength": 60, "ai": "off" },
+            {
+              "name": "seo", "label": "Search appearance", "type": "object", "required": true,
+              "fields": [
+                { "name": "title", "label": "Title", "type": "string", "required": true, "maxLength": 60, "ai": "off" },
+                { "name": "description", "label": "Description", "type": "text", "required": true, "maxLength": 160, "ai": "off" }
+              ]
+            },
+            {
+              "name": "blocks", "label": "Sections", "type": "list", "required": true, "minItems": 1, "maxItems": 20,
+              "of": {
+                "type": "object",
+                "fields": [
+                  { "name": "caption", "label": "Small label", "type": "string", "maxLength": 30, "ai": "off" },
+                  { "name": "title", "label": "Heading", "type": "text", "required": true, "maxLength": 120, "help": "Press Enter for a line break.", "ai": "off" },
+                  { "name": "paras", "label": "Paragraphs", "type": "list", "required": true, "minItems": 1, "maxItems": 12, "of": { "type": "text", "required": true, "maxLength": 2000 }, "ai": "off" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

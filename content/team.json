@@ -1,0 +1,87 @@
+[
+  {
+    "slug": "clara-whitfield",
+    "first": "Clara Whitfield",
+    "role": "Senior General Dentist",
+    "spec": [
+      "Cavity Treatment",
+      "Endodontics",
+      "Tooth Restoration"
+    ],
+    "bio": "Dr. Clara Whitfield has over 10 years of experience, specializing in personalized care. She focuses on individualized treatment in a calm environment and emphasizes prevention and oral hygiene.",
+    "photo": {
+      "src": "/assets/img/doc-clara-whitfield.jpg",
+      "alt": "Portrait of Dr. Clara Whitfield.",
+      "height": 1200,
+      "width": 960
+    }
+  },
+  {
+    "slug": "mateo-alvarez",
+    "first": "Mateo Alvarez",
+    "role": "Senior General Dentist",
+    "spec": [
+      "Cavity Treatment",
+      "Endodontics",
+      "Tooth Restoration"
+    ],
+    "bio": "Dr. Mateo Alvarez has over 10 years of experience, specializing in personalized care. He focuses on individualized treatment in a calm environment and emphasizes prevention and oral hygiene.",
+    "photo": {
+      "src": "/assets/img/doc-mateo-alvarez.jpg",
+      "alt": "Portrait of Dr. Mateo Alvarez.",
+      "height": 1200,
+      "width": 800
+    }
+  },
+  {
+    "slug": "hannah-okafor",
+    "first": "Hannah Okafor",
+    "role": "Aesthetic Dentistry Specialist",
+    "spec": [
+      "Digital Smile Design",
+      "Whitening",
+      "Cosmetic restoration"
+    ],
+    "bio": "Dr. Hannah Okafor focuses on creating natural-looking results that enhance each patient’s unique features. She blends modern technology with artistic vision for refined outcomes.",
+    "photo": {
+      "src": "/assets/img/doc-hannah-okafor.jpg",
+      "alt": "Portrait of Dr. Hannah Okafor.",
+      "height": 1200,
+      "width": 868
+    }
+  },
+  {
+    "slug": "julian-reyes",
+    "first": "Julian Reyes",
+    "role": "Cosmetic Dentist",
+    "spec": [
+      "Dental Bonding",
+      "Veneers",
+      "Smile Makeovers"
+    ],
+    "bio": "Dr. Julian Reyes specializes in advanced cosmetic procedures, helping patients achieve balanced and harmonious smiles. He is known for his attention to detail and minimally invasive techniques.",
+    "photo": {
+      "src": "/assets/img/doc-julian-reyes.jpg",
+      "alt": "Portrait of Dr. Julian Reyes.",
+      "height": 1200,
+      "width": 784
+    }
+  },
+  {
+    "slug": "theo-lindqvist",
+    "first": "Theo Lindqvist",
+    "role": "Restorative & Cosmetic Dentist",
+    "spec": [
+      "Crowns",
+      "Veneers",
+      "Full Smile Rehabilitation"
+    ],
+    "bio": "Dr. Theo Lindqvist combines restorative expertise with aesthetic dentistry to improve both function and appearance. He prioritizes long-term results and patient comfort.",
+    "photo": {
+      "src": "/assets/img/doc-theo-lindqvist.jpg",
+      "alt": "Portrait of Dr. Theo Lindqvist.",
+      "height": 1200,
+      "width": 800
+    }
+  }
+]

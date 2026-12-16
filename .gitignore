@@ -3,5 +3,8 @@ research/
 .playwright-cli/
 
 node_modules/
+# Build output: generated from content/ on every deploy, never committed
+dist/
+dist.tmp-*/
 .DS_Store
 Thumbs.db

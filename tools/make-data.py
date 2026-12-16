@@ -1,9 +1,18 @@
-"""One-off: turn research/services.json (scraped reference copy) into src/data/services.json,
-rebranded, with home-card fields added. Re-run only if the research data changes."""
-import json, re
+"""One-off (already run): turn research/services.json (scraped reference copy) into services data,
+rebranded, with home-card fields added.
+
+content/services.json is now edited through the CMS, so this script refuses to run unless
+--force is given: re-running it would overwrite the client's edits. Its output also lacks the
+fields the CMS added (images, SEO), so the build will reject it until those are restored."""
+import json, re, sys
+
+if '--force' not in sys.argv[1:]:
+    print('Refusing to overwrite content/services.json: it is edited through the CMS. '
+          'Re-run with --force only if you really mean to replace it.', file=sys.stderr)
+    sys.exit(1)
 
 SRC = 'research/services.json'
-OUT = 'src/data/services.json'
+OUT = 'content/services.json'
 PATIENTS = {'Sophia': 'Grace', 'Jessica': 'Nadia', 'Samantha': 'Priya', 'Amelia': 'Chloe', 'Amanda': 'Isla'}
 AVATAR = {'Grace': 1, 'Nadia': 2, 'Priya': 3, 'Chloe': 4, 'Isla': 5}
 

@@ -1,0 +1,46 @@
+{
+  "brand": "Vela Dental",
+  "tagline": "Excellence in every smile.",
+  "email": "hello@veladental.example",
+  "support": "care@veladental.example",
+  "phone": "+1 (555) 014-2290",
+  "address": "88 Harbor Row, NY 10014",
+  "nav": [
+    {
+      "label": "About",
+      "href": "#about"
+    },
+    {
+      "label": "Services",
+      "href": "#services"
+    },
+    {
+      "label": "Why Us?",
+      "href": "#why-us"
+    },
+    {
+      "label": "Testimonials",
+      "href": "#testimonials"
+    },
+    {
+      "label": "Team",
+      "href": "#team"
+    }
+  ],
+  "bookLabel": "Book an Appointment",
+  "footerNote": "Demo site. Not a real practice.",
+  "booking": {
+    "title": "Book an",
+    "titleSerif": "Appointment",
+    "confirmTitle": "Booking",
+    "confirmSerif": "Confirmed!",
+    "confirmText": "Thank you for booking with us.\nWe will contact you shortly.",
+    "demoNote": "This is a demo: nothing was sent.",
+    "helpTitle": "Questions?",
+    "helpText": "We’re here to help, contact us any time at"
+  },
+  "seo": {
+    "title": "Vela Dental | Your Smile, Our Commitment",
+    "description": "Vela Dental: professional dental care that ensures your comfort and well-being. Book an appointment today."
+  }
+}

@@ -1,5 +1,6 @@
-# Source and tooling stay in the repo but are not published on Vercel
-src/
-tools/
-.gitignore
-.vercelignore
+# Vercel runs the build (vercel.json), so src/, tools/ and content/ must be uploaded.
+# Only the built dist/ folder is served. Local-only material is kept out of uploads.
+research/
+.playwright-cli/
+tests/
+dist/
