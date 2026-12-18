@@ -6,12 +6,24 @@ export const esc = (s) => String(s ?? '')
 /** Escape first, then turn the editor's line breaks into <br>. */
 export const escBr = (s) => esc(s).replace(/\n/g, '<br>');
 
+/** True when an optional text field holds something to show: absent, '' and blanks are empty. */
+export const hasText = (value) => typeof value === 'string' && value.trim() !== '';
+
+/** `html(value)` for a filled optional field, nothing otherwise (no empty animated element, no stray space). */
+export const ifText = (value, html) => (hasText(value) ? html(value) : '');
+
 /** Second line of defence behind content validation: site images only, no traversal. */
 const SAFE_IMAGE_SRC = /^\/assets\/img\/(?!.*\.\.)(?!.*\/\/)[A-Za-z0-9._~/-]+$/;
 
+/** The image's src when it is a site image; throws otherwise (also used for the share image). */
+export const safeImageSrc = (image) => {
+  if (!SAFE_IMAGE_SRC.test(String(image?.src))) throw new Error(`Refusing image outside /assets/img/: ${image?.src}`);
+  return image.src;
+};
+
 /** Image from content ({ src, alt }); the template decides the layout size. `alt: ''` for decorative uses. */
 export const img = (image, { w = 1200, h = 900, cls = 'cover', lazy = true, extra = '', alt } = {}) => {
-  if (!SAFE_IMAGE_SRC.test(String(image?.src))) throw new Error(`Refusing image outside /assets/img/: ${image?.src}`);
+  safeImageSrc(image);
   return `<img class="${cls}" src="${esc(image.src)}" alt="${esc(alt ?? image.alt)}" width="${w}" height="${h}"${lazy ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}${extra}>`;
 };
 
@@ -45,7 +57,7 @@ export const telHref = (phone) => String(phone).replace(/[^\d+]/g, '');
 export const navHref = (href, { home }) => {
   const value = String(href);
   // Second line of defence behind content validation: only page, section, https, mail and phone links.
-  if (!/^(?:#|\/(?![/\\])|https:\/\/|mailto:|tel:)/.test(value)) throw new Error(`Refusing unsafe link: ${value}`);
+  if (!/^(?:#|\/(?![/\\\s])|https:\/\/|mailto:|tel:)/.test(value)) throw new Error(`Refusing unsafe link: ${value}`);
   return !home && value.startsWith('#') ? `/${value}` : value;
 };
 

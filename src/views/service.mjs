@@ -1,5 +1,5 @@
 // Service detail page body, rendered once per entry in content/services.json.
-import { esc, img, bookBtn, accentHeading } from './lib.mjs';
+import { esc, ifText, img, bookBtn, accentHeading } from './lib.mjs';
 import { testimonials, cta } from './sections.mjs';
 
 // Grid cells (col,row) for the stage cards; gaps mirror the reference layout.
@@ -66,8 +66,8 @@ const stages = (s, page) => `
     <div class="section-head">
       <p class="caption t-b2m" data-reveal="up">${esc(page.stagesEyebrow)}</p>
       <div class="section-head__title">
-        <h2 class="t-h1" id="stages-title" data-split>${esc(page.stagesTitle)}<br><span class="t-h1-serif">${esc(s.stagesSerif)}</span></h2>
-        <p class="section-head__sub t-b1" data-reveal="sub">${esc(page.stagesSub)}</p>
+        <h2 class="t-h1" id="stages-title" data-split>${esc(page.stagesTitle)}<br><span class="t-h1-serif">${esc(s.stagesSerif)}</span></h2>${ifText(page.stagesSub, (text) => `
+        <p class="section-head__sub t-b1" data-reveal="sub">${esc(text)}</p>`)}
       </div>
     </div>
     <ol class="stages__grid">${s.stages.map(stage).join('')}

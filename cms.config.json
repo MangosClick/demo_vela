@@ -309,7 +309,7 @@
       "id": "legal",
       "label": "Terms & Privacy",
       "icon": "shield",
-      "description": "Legal pages. Owner only; have changes checked by your adviser.",
+      "description": "Legal pages. Owner and agency only; have changes checked by your adviser.",
       "kind": "single",
       "file": "content/legal.json",
       "access": { "edit": ["owner", "agency"] },

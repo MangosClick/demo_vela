@@ -5,7 +5,8 @@
 .l-body { color: var(--dark); }
 .l-body__wrap { display: flex; flex-direction: column; padding-block: 2.5rem; }
 .l-block { display: grid; grid-template-columns: 20.88rem 1fr; gap: 0 .5rem; align-items: start; padding-block: 2.5rem; }
-.l-block__right { display: flex; flex-direction: column; gap: 1.5rem; }
+/* Last column even when the optional caption is left out. */
+.l-block__right { grid-column: -2 / -1; display: flex; flex-direction: column; gap: 1.5rem; }
 .l-block__title { max-width: 58.63rem; }
 .l-block__text { display: flex; flex-direction: column; gap: .63rem; max-width: 47.5rem; color: var(--dark-80); }
 .l-block__text a { text-decoration: underline; text-decoration-color: #22232600; transition: text-decoration-color .2s, color .2s; }

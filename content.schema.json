@@ -31,10 +31,10 @@
           "maxLength": 40,
           "allOf": [
             {
-              "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+              "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
             },
             {
-              "pattern": "\\S"
+              "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
             }
           ]
         },
@@ -43,17 +43,17 @@
           "maxLength": 60,
           "allOf": [
             {
-              "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+              "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
             }
           ]
         },
         "email": {
           "type": "string",
-          "pattern": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+$"
+          "pattern": "^(?=.{3,254}$)[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+$"
         },
         "support": {
           "type": "string",
-          "pattern": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+$"
+          "pattern": "^(?=.{3,254}$)[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+$"
         },
         "phone": {
           "type": "string",
@@ -64,10 +64,10 @@
           "maxLength": 80,
           "allOf": [
             {
-              "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+              "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
             },
             {
-              "pattern": "\\S"
+              "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
             }
           ]
         },
@@ -85,16 +85,16 @@
                 "maxLength": 60,
                 "allOf": [
                   {
-                    "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                    "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                   },
                   {
-                    "pattern": "\\S"
+                    "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                   }
                 ]
               },
               "href": {
                 "type": "string",
-                "pattern": "^(?:#[A-Za-z][A-Za-z0-9_-]*|/(?:[A-Za-z0-9\\-._~!&()*+,;=:@%?#][A-Za-z0-9\\-._~!&()*+,;=:@%?#/]*)?|https://[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(?::[0-9]{1,5})?(?:[/?#][A-Za-z0-9\\-._~!&()*+,;=:@%?#/]*)?|mailto:[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+|tel:\\+?[0-9 ().-]{3,20})$"
+                "pattern": "^(?=.{1,2048}$)(?:#[A-Za-z][A-Za-z0-9_-]*|/(?!(?:[^?#]*/)?(?:\\.|%2[eE])(?:\\.|%2[eE])?(?:[/?#]|$))(?:[A-Za-z0-9\\-._~!&()*+,;=:@%?#][A-Za-z0-9\\-._~!&()*+,;=:@%?#/]*)?|https://[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+(?::(?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3}))?(?:[/?#][A-Za-z0-9\\-._~!&()*+,;=:@%?#/]*)?|mailto:[A-Za-z0-9._+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+|tel:\\+?[0-9 ().-]{3,20})$"
               }
             },
             "additionalProperties": false
@@ -107,10 +107,10 @@
           "maxLength": 30,
           "allOf": [
             {
-              "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+              "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
             },
             {
-              "pattern": "\\S"
+              "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
             }
           ]
         },
@@ -119,7 +119,7 @@
           "maxLength": 80,
           "allOf": [
             {
-              "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+              "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
             }
           ]
         },
@@ -140,10 +140,10 @@
               "maxLength": 30,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -152,10 +152,10 @@
               "maxLength": 30,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -164,10 +164,10 @@
               "maxLength": 30,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -176,10 +176,10 @@
               "maxLength": 30,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -188,10 +188,10 @@
               "maxLength": 200,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -200,7 +200,7 @@
               "maxLength": 80,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 }
               ]
             },
@@ -209,10 +209,10 @@
               "maxLength": 30,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -221,14 +221,15 @@
               "maxLength": 120,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             }
-          }
+          },
+          "additionalProperties": false
         },
         "seo": {
           "type": "object",
@@ -242,10 +243,10 @@
               "maxLength": 60,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -254,10 +255,10 @@
               "maxLength": 160,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -272,17 +273,17 @@
               "properties": {
                 "src": {
                   "type": "string",
-                  "pattern": "^(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
+                  "pattern": "^(?=.{1,2048}$)(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
                 },
                 "alt": {
                   "type": "string",
                   "maxLength": 250,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     },
                     {
-                      "pattern": "\\S"
+                      "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                     }
                   ]
                 },
@@ -299,7 +300,8 @@
               },
               "additionalProperties": false
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -327,10 +329,10 @@
               "maxLength": 60,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -339,10 +341,10 @@
               "maxLength": 160,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -357,17 +359,17 @@
               "properties": {
                 "src": {
                   "type": "string",
-                  "pattern": "^(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
+                  "pattern": "^(?=.{1,2048}$)(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
                 },
                 "alt": {
                   "type": "string",
                   "maxLength": 250,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     },
                     {
-                      "pattern": "\\S"
+                      "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                     }
                   ]
                 },
@@ -384,7 +386,8 @@
               },
               "additionalProperties": false
             }
-          }
+          },
+          "additionalProperties": false
         },
         "hero": {
           "type": "object",
@@ -399,10 +402,10 @@
               "maxLength": 80,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -411,7 +414,7 @@
               "maxLength": 40,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 }
               ]
             },
@@ -420,10 +423,10 @@
               "maxLength": 200,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -438,14 +441,14 @@
               "properties": {
                 "src": {
                   "type": "string",
-                  "pattern": "^(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
+                  "pattern": "^(?=.{1,2048}$)(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
                 },
                 "alt": {
                   "type": "string",
                   "maxLength": 250,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     }
                   ]
                 },
@@ -462,7 +465,8 @@
               },
               "additionalProperties": false
             }
-          }
+          },
+          "additionalProperties": false
         },
         "intro": {
           "type": "object",
@@ -478,10 +482,10 @@
               "maxLength": 20,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -497,10 +501,10 @@
                   "maxLength": 300,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     },
                     {
-                      "pattern": "\\S"
+                      "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                     }
                   ]
                 },
@@ -509,10 +513,10 @@
                   "maxLength": 80,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     },
                     {
-                      "pattern": "\\S"
+                      "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                     }
                   ]
                 },
@@ -523,13 +527,14 @@
                     "maxLength": 60,
                     "allOf": [
                       {
-                        "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                        "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                       }
                     ]
                   },
                   "maxItems": 3
                 }
               },
+              "additionalProperties": false,
               "x-cms-rules": [
                 {
                   "type": "prefixOf",
@@ -549,10 +554,10 @@
               "maxLength": 200,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -567,17 +572,17 @@
               "properties": {
                 "src": {
                   "type": "string",
-                  "pattern": "^(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
+                  "pattern": "^(?=.{1,2048}$)(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
                 },
                 "alt": {
                   "type": "string",
                   "maxLength": 250,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     },
                     {
-                      "pattern": "\\S"
+                      "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                     }
                   ]
                 },
@@ -594,7 +599,8 @@
               },
               "additionalProperties": false
             }
-          }
+          },
+          "additionalProperties": false
         },
         "services": {
           "type": "object",
@@ -608,10 +614,10 @@
               "maxLength": 20,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -620,10 +626,10 @@
               "maxLength": 40,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -632,7 +638,7 @@
               "maxLength": 40,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 }
               ]
             },
@@ -641,11 +647,12 @@
               "maxLength": 260,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 }
               ]
             }
-          }
+          },
+          "additionalProperties": false
         },
         "why": {
           "type": "object",
@@ -661,10 +668,10 @@
               "maxLength": 20,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -673,10 +680,10 @@
               "maxLength": 40,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -685,10 +692,10 @@
               "maxLength": 40,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -697,7 +704,7 @@
               "maxLength": 200,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 }
               ]
             },
@@ -717,10 +724,10 @@
                     "maxLength": 40,
                     "allOf": [
                       {
-                        "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                        "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                       },
                       {
-                        "pattern": "\\S"
+                        "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                       }
                     ]
                   },
@@ -729,10 +736,10 @@
                     "maxLength": 220,
                     "allOf": [
                       {
-                        "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                        "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                       },
                       {
-                        "pattern": "\\S"
+                        "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                       }
                     ]
                   },
@@ -741,10 +748,10 @@
                     "maxLength": 30,
                     "allOf": [
                       {
-                        "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                        "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                       },
                       {
-                        "pattern": "\\S"
+                        "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                       }
                     ]
                   },
@@ -759,17 +766,17 @@
                     "properties": {
                       "src": {
                         "type": "string",
-                        "pattern": "^(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
+                        "pattern": "^(?=.{1,2048}$)(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
                       },
                       "alt": {
                         "type": "string",
                         "maxLength": 250,
                         "allOf": [
                           {
-                            "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                            "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                           },
                           {
-                            "pattern": "\\S"
+                            "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                           }
                         ]
                       },
@@ -792,7 +799,8 @@
               "minItems": 4,
               "maxItems": 4
             }
-          }
+          },
+          "additionalProperties": false
         },
         "testimonials": {
           "type": "object",
@@ -809,10 +817,10 @@
               "maxLength": 20,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -821,10 +829,10 @@
               "maxLength": 40,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -833,7 +841,7 @@
               "maxLength": 40,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 }
               ]
             },
@@ -842,7 +850,7 @@
               "maxLength": 200,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 }
               ]
             },
@@ -863,10 +871,10 @@
                     "maxLength": 400,
                     "allOf": [
                       {
-                        "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                        "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                       },
                       {
-                        "pattern": "\\S"
+                        "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                       }
                     ]
                   },
@@ -875,10 +883,10 @@
                     "maxLength": 30,
                     "allOf": [
                       {
-                        "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                        "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                       },
                       {
-                        "pattern": "\\S"
+                        "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                       }
                     ]
                   },
@@ -887,10 +895,10 @@
                     "maxLength": 40,
                     "allOf": [
                       {
-                        "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                        "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                       },
                       {
-                        "pattern": "\\S"
+                        "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                       }
                     ]
                   },
@@ -911,14 +919,14 @@
                     "properties": {
                       "src": {
                         "type": "string",
-                        "pattern": "^(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
+                        "pattern": "^(?=.{1,2048}$)(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
                       },
                       "alt": {
                         "type": "string",
                         "maxLength": 250,
                         "allOf": [
                           {
-                            "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                            "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                           }
                         ]
                       },
@@ -952,17 +960,17 @@
               "properties": {
                 "src": {
                   "type": "string",
-                  "pattern": "^(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
+                  "pattern": "^(?=.{1,2048}$)(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
                 },
                 "alt": {
                   "type": "string",
                   "maxLength": 250,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     },
                     {
-                      "pattern": "\\S"
+                      "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                     }
                   ]
                 },
@@ -990,17 +998,17 @@
               "properties": {
                 "src": {
                   "type": "string",
-                  "pattern": "^(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
+                  "pattern": "^(?=.{1,2048}$)(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
                 },
                 "alt": {
                   "type": "string",
                   "maxLength": 250,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     },
                     {
-                      "pattern": "\\S"
+                      "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                     }
                   ]
                 },
@@ -1017,7 +1025,8 @@
               },
               "additionalProperties": false
             }
-          }
+          },
+          "additionalProperties": false
         },
         "team": {
           "type": "object",
@@ -1031,10 +1040,10 @@
               "maxLength": 20,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -1050,10 +1059,10 @@
                   "maxLength": 300,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     },
                     {
-                      "pattern": "\\S"
+                      "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                     }
                   ]
                 },
@@ -1062,10 +1071,10 @@
                   "maxLength": 80,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     },
                     {
-                      "pattern": "\\S"
+                      "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                     }
                   ]
                 },
@@ -1076,13 +1085,14 @@
                     "maxLength": 60,
                     "allOf": [
                       {
-                        "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                        "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                       }
                     ]
                   },
                   "maxItems": 3
                 }
               },
+              "additionalProperties": false,
               "x-cms-rules": [
                 {
                   "type": "prefixOf",
@@ -1097,7 +1107,8 @@
                 }
               ]
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -1122,10 +1133,10 @@
             "maxLength": 30,
             "allOf": [
               {
-                "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
               },
               {
-                "pattern": "\\S"
+                "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
               }
             ]
           },
@@ -1134,10 +1145,10 @@
             "maxLength": 40,
             "allOf": [
               {
-                "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
               },
               {
-                "pattern": "\\S"
+                "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
               }
             ]
           },
@@ -1148,10 +1159,10 @@
               "maxLength": 30,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -1162,10 +1173,10 @@
             "maxLength": 400,
             "allOf": [
               {
-                "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
               },
               {
-                "pattern": "\\S"
+                "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
               }
             ]
           },
@@ -1180,17 +1191,17 @@
             "properties": {
               "src": {
                 "type": "string",
-                "pattern": "^(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
+                "pattern": "^(?=.{1,2048}$)(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
               },
               "alt": {
                 "type": "string",
                 "maxLength": 250,
                 "allOf": [
                   {
-                    "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                    "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                   },
                   {
-                    "pattern": "\\S"
+                    "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                   }
                 ]
               },
@@ -1242,10 +1253,10 @@
             "maxLength": 40,
             "allOf": [
               {
-                "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
               },
               {
-                "pattern": "\\S"
+                "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
               }
             ]
           },
@@ -1254,10 +1265,10 @@
             "maxLength": 20,
             "allOf": [
               {
-                "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
               },
               {
-                "pattern": "\\S"
+                "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
               }
             ]
           },
@@ -1266,7 +1277,7 @@
             "maxLength": 20,
             "allOf": [
               {
-                "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
               }
             ]
           },
@@ -1275,10 +1286,10 @@
             "maxLength": 140,
             "allOf": [
               {
-                "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
               },
               {
-                "pattern": "\\S"
+                "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
               }
             ]
           },
@@ -1287,10 +1298,10 @@
             "maxLength": 60,
             "allOf": [
               {
-                "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
               },
               {
-                "pattern": "\\S"
+                "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
               }
             ]
           },
@@ -1305,17 +1316,17 @@
             "properties": {
               "src": {
                 "type": "string",
-                "pattern": "^(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
+                "pattern": "^(?=.{1,2048}$)(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
               },
               "alt": {
                 "type": "string",
                 "maxLength": 250,
                 "allOf": [
                   {
-                    "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                    "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                   },
                   {
-                    "pattern": "\\S"
+                    "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                   }
                 ]
               },
@@ -1337,10 +1348,10 @@
             "maxLength": 300,
             "allOf": [
               {
-                "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
               },
               {
-                "pattern": "\\S"
+                "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
               }
             ]
           },
@@ -1349,10 +1360,10 @@
             "maxLength": 60,
             "allOf": [
               {
-                "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
               },
               {
-                "pattern": "\\S"
+                "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
               }
             ]
           },
@@ -1363,7 +1374,7 @@
               "maxLength": 60,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 }
               ]
             },
@@ -1376,10 +1387,10 @@
               "maxLength": 200,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -1391,10 +1402,10 @@
             "maxLength": 40,
             "allOf": [
               {
-                "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
               },
               {
-                "pattern": "\\S"
+                "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
               }
             ]
           },
@@ -1412,10 +1423,10 @@
                   "maxLength": 30,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     },
                     {
-                      "pattern": "\\S"
+                      "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                     }
                   ]
                 },
@@ -1424,10 +1435,10 @@
                   "maxLength": 200,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     },
                     {
-                      "pattern": "\\S"
+                      "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                     }
                   ]
                 }
@@ -1453,10 +1464,10 @@
                   "maxLength": 400,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     },
                     {
-                      "pattern": "\\S"
+                      "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                     }
                   ]
                 },
@@ -1465,10 +1476,10 @@
                   "maxLength": 30,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     },
                     {
-                      "pattern": "\\S"
+                      "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                     }
                   ]
                 },
@@ -1489,14 +1500,14 @@
                   "properties": {
                     "src": {
                       "type": "string",
-                      "pattern": "^(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
+                      "pattern": "^(?=.{1,2048}$)(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
                     },
                     "alt": {
                       "type": "string",
                       "maxLength": 250,
                       "allOf": [
                         {
-                          "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                          "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                         }
                       ]
                     },
@@ -1531,10 +1542,10 @@
                 "maxLength": 60,
                 "allOf": [
                   {
-                    "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                    "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                   },
                   {
-                    "pattern": "\\S"
+                    "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                   }
                 ]
               },
@@ -1543,14 +1554,15 @@
                 "maxLength": 160,
                 "allOf": [
                   {
-                    "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                    "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                   },
                   {
-                    "pattern": "\\S"
+                    "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                   }
                 ]
               }
-            }
+            },
+            "additionalProperties": false
           }
         },
         "x-cms-rules": [
@@ -1591,10 +1603,10 @@
               "maxLength": 40,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -1603,7 +1615,7 @@
               "maxLength": 30,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 }
               ]
             },
@@ -1612,10 +1624,10 @@
               "maxLength": 200,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -1630,14 +1642,14 @@
               "properties": {
                 "src": {
                   "type": "string",
-                  "pattern": "^(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
+                  "pattern": "^(?=.{1,2048}$)(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
                 },
                 "alt": {
                   "type": "string",
                   "maxLength": 250,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     }
                   ]
                 },
@@ -1654,7 +1666,8 @@
               },
               "additionalProperties": false
             }
-          }
+          },
+          "additionalProperties": false
         },
         "servicePage": {
           "type": "object",
@@ -1670,10 +1683,10 @@
               "maxLength": 20,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -1682,10 +1695,10 @@
               "maxLength": 20,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -1694,10 +1707,10 @@
               "maxLength": 30,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -1706,7 +1719,7 @@
               "maxLength": 200,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 }
               ]
             },
@@ -1724,10 +1737,10 @@
                   "maxLength": 20,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     },
                     {
-                      "pattern": "\\S"
+                      "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                     }
                   ]
                 },
@@ -1736,10 +1749,10 @@
                   "maxLength": 40,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     },
                     {
-                      "pattern": "\\S"
+                      "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                     }
                   ]
                 },
@@ -1748,7 +1761,7 @@
                   "maxLength": 40,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     }
                   ]
                 },
@@ -1757,7 +1770,7 @@
                   "maxLength": 200,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     }
                   ]
                 },
@@ -1772,17 +1785,17 @@
                   "properties": {
                     "src": {
                       "type": "string",
-                      "pattern": "^(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
+                      "pattern": "^(?=.{1,2048}$)(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
                     },
                     "alt": {
                       "type": "string",
                       "maxLength": 250,
                       "allOf": [
                         {
-                          "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                          "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                         },
                         {
-                          "pattern": "\\S"
+                          "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                         }
                       ]
                     },
@@ -1810,17 +1823,17 @@
                   "properties": {
                     "src": {
                       "type": "string",
-                      "pattern": "^(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
+                      "pattern": "^(?=.{1,2048}$)(?:\\/assets\\/img\\/)(?!.*\\.\\.)(?!.*//)[A-Za-z0-9_~-][A-Za-z0-9._~/-]*\\.(?:jpe?g|png|webp|avif|gif)$"
                     },
                     "alt": {
                       "type": "string",
                       "maxLength": 250,
                       "allOf": [
                         {
-                          "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                          "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                         },
                         {
-                          "pattern": "\\S"
+                          "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                         }
                       ]
                     },
@@ -1837,9 +1850,11 @@
                   },
                   "additionalProperties": false
                 }
-              }
+              },
+              "additionalProperties": false
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     },
@@ -1864,10 +1879,10 @@
               "maxLength": 40,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -1876,7 +1891,7 @@
               "maxLength": 40,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 }
               ]
             },
@@ -1885,10 +1900,10 @@
               "maxLength": 60,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -1904,10 +1919,10 @@
                   "maxLength": 60,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     },
                     {
-                      "pattern": "\\S"
+                      "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                     }
                   ]
                 },
@@ -1916,14 +1931,15 @@
                   "maxLength": 160,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     },
                     {
-                      "pattern": "\\S"
+                      "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                     }
                   ]
                 }
-              }
+              },
+              "additionalProperties": false
             },
             "blocks": {
               "type": "array",
@@ -1939,7 +1955,7 @@
                     "maxLength": 30,
                     "allOf": [
                       {
-                        "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                        "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                       }
                     ]
                   },
@@ -1948,10 +1964,10 @@
                     "maxLength": 120,
                     "allOf": [
                       {
-                        "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                        "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                       },
                       {
-                        "pattern": "\\S"
+                        "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                       }
                     ]
                   },
@@ -1962,10 +1978,10 @@
                       "maxLength": 2000,
                       "allOf": [
                         {
-                          "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                          "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                         },
                         {
-                          "pattern": "\\S"
+                          "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                         }
                       ]
                     },
@@ -1978,7 +1994,8 @@
               "minItems": 1,
               "maxItems": 20
             }
-          }
+          },
+          "additionalProperties": false
         },
         "privacy": {
           "type": "object",
@@ -1994,10 +2011,10 @@
               "maxLength": 40,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -2006,7 +2023,7 @@
               "maxLength": 40,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 }
               ]
             },
@@ -2015,10 +2032,10 @@
               "maxLength": 60,
               "allOf": [
                 {
-                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                  "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                 },
                 {
-                  "pattern": "\\S"
+                  "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                 }
               ]
             },
@@ -2034,10 +2051,10 @@
                   "maxLength": 60,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     },
                     {
-                      "pattern": "\\S"
+                      "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                     }
                   ]
                 },
@@ -2046,14 +2063,15 @@
                   "maxLength": 160,
                   "allOf": [
                     {
-                      "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                      "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                     },
                     {
-                      "pattern": "\\S"
+                      "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                     }
                   ]
                 }
-              }
+              },
+              "additionalProperties": false
             },
             "blocks": {
               "type": "array",
@@ -2069,7 +2087,7 @@
                     "maxLength": 30,
                     "allOf": [
                       {
-                        "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                        "pattern": "^[^\\u0000-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                       }
                     ]
                   },
@@ -2078,10 +2096,10 @@
                     "maxLength": 120,
                     "allOf": [
                       {
-                        "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                        "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                       },
                       {
-                        "pattern": "\\S"
+                        "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                       }
                     ]
                   },
@@ -2092,10 +2110,10 @@
                       "maxLength": 2000,
                       "allOf": [
                         {
-                          "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u2069\\ufeff\\u2028\\u2029]*$"
+                          "pattern": "^[^\\u0000-\\u0008\\u000b-\\u001f\\u007f\\u0080-\\u009f\\u00ad\\u034f\\u061c\\u115f\\u1160\\u17b4\\u17b5\\u180b-\\u180f\\u200b\\u200c\\u200e\\u200f\\u202a-\\u202e\\u2060-\\u2064\\u2066-\\u206f\\u3164\\ufeff\\uffa0\\ufff9-\\ufffb\\ud800-\\udfff\\u{e0000}-\\u{e007f}\\u2028\\u2029]*$"
                         },
                         {
-                          "pattern": "\\S"
+                          "pattern": "[^\\s\\u2800\\ufffc\\u{1d159}\\p{Default_Ignorable_Code_Point}\\p{Cf}\\p{M}]"
                         }
                       ]
                     },
@@ -2108,7 +2126,8 @@
               "minItems": 1,
               "maxItems": 20
             }
-          }
+          },
+          "additionalProperties": false
         }
       }
     }

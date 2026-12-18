@@ -1,7 +1,8 @@
 // View helpers: escaping, accent headings, images and derived links (run: npm test).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { esc, escBr, img, accentHeading, telHref, navHref, stars } from '../src/views/lib.mjs';
+import { esc, escBr, img, accentHeading, telHref, navHref, stars, ifText } from '../src/views/lib.mjs';
+import { head } from '../src/views/layout.mjs';
 
 test('stars clamps to a number between 0 and 5 (never prints its raw input)', () => {
   assert.ok(!stars('4"><script>x</script>').includes('<script>'));
@@ -66,4 +67,31 @@ test('navHref prefixes only same-page anchors on inner pages', () => {
   assert.equal(navHref('#about', { home: true }), '#about');
   assert.equal(navHref('https://maps.example/x', { home: false }), 'https://maps.example/x');
   assert.equal(navHref('/terms/', { home: false }), '/terms/');
+});
+
+// O4 / F-S1: the share image is a site image too, whatever the schema lets through.
+const SITE = { seo: { title: 'Vela Dental', description: 'Dentist.' } };
+const shareImage = (src) => head(SITE, { seo: { image: { src, alt: '' } }, siteUrl: 'https://demovela.vercel.app' });
+
+test('head refuses a share image outside /assets/img/', () => {
+  for (const src of ['@evil.example/p.png', 'https://evil.example/p.png', '/assets/img/../../x.png', '//evil.example/p.png']) {
+    assert.throws(() => shareImage(src), /outside \/assets\/img\//, src);
+  }
+  assert.match(shareImage('/assets/img/hero.jpg'), /<meta property="og:image" content="https:\/\/demovela\.vercel\.app\/assets\/img\/hero\.jpg">/);
+});
+
+// F-C6: a cleared optional field renders nothing (no empty animated element, no stray space).
+test('ifText renders only filled optional text', () => {
+  const span = (v) => ` <span>${esc(v)}</span>`;
+  assert.equal(ifText('Care', span), ' <span>Care</span>');
+  for (const empty of [undefined, null, '', '   ', '\n']) assert.equal(ifText(empty, span), '');
+});
+
+test('the hero preload is a site image too', () => {
+  assert.throws(() => head(SITE, { preload: 'https://evil.example/x.jpg' }), /outside \/assets\/img\//);
+  assert.match(head(SITE, { preload: '/assets/img/hero.jpg' }), /<link rel="preload" as="image" href="\/assets\/img\/hero\.jpg"/);
+});
+
+test('navHref refuses a slash followed by whitespace (browsers strip it to //host)', () => {
+  for (const href of ['/\t/evil.example', '/\n/evil.example', '/ /evil.example']) assert.throws(() => navHref(href, { home: true }), JSON.stringify(href));
 });

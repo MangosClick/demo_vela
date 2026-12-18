@@ -3,23 +3,36 @@
 
 const isRecord = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
 
+/** Only the object's own keys count: names like "constructor" must not read Object.prototype. */
+const own = (obj, key) => (Object.hasOwn(obj, key) ? obj[key] : undefined);
+
+const WORD_CHAR = /[\p{L}\p{M}\p{N}]/u;
+const isWordChar = (ch) => ch !== undefined && WORD_CHAR.test(ch);
+
+/** The prefix ends on a word boundary: "At Vela" fits "At Vela Dental", "At Vel" does not. */
+function endsOnWordBoundary(prefix, text) {
+  const last = [...prefix].at(-1);
+  const next = [...text.slice(prefix.length)][0];
+  return !isWordChar(last) || !isWordChar(next);
+}
+
 function checkPrefixOf(obj, rule) {
-  const value = obj[rule.field];
+  const value = own(obj, rule.field);
   if (value === undefined) return [];
-  const target = obj[rule.target];
-  if (typeof value !== 'string' || typeof target !== 'string' || !target.startsWith(value)) {
+  const target = own(obj, rule.target);
+  if (typeof value !== 'string' || typeof target !== 'string' || !target.startsWith(value) || !endsOnWordBoundary(value, target)) {
     return [{ path: [rule.field], message: `must be exactly the first words of "${rule.target}"` }];
   }
   return [];
 }
 
 function checkContainedIn(obj, rule) {
-  const value = obj[rule.field];
+  const value = own(obj, rule.field);
   if (value === undefined) return [];
-  const target = obj[rule.target];
+  const target = own(obj, rule.target);
   const isList = Array.isArray(value);
   const phrases = isList ? value : [value];
-  const skip = rule.afterField === undefined ? undefined : obj[rule.afterField];
+  const skip = rule.afterField === undefined ? undefined : own(obj, rule.afterField);
   let searchIn;
   if (typeof target === 'string') searchIn = typeof skip === 'string' && target.startsWith(skip) ? target.slice(skip.length) : target;
   return phrases.flatMap((phrase, index) => {

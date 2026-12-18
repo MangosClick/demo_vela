@@ -1,5 +1,5 @@
 // Sections shared by the home and service pages: testimonials, CTA. Copy and images come from content.
-import { esc, img, bookBtn, stars, sliderNav } from './lib.mjs';
+import { esc, ifText, img, bookBtn, stars, sliderNav } from './lib.mjs';
 
 const quoteCard = (q, caption) => `
         <li class="testis__item">
@@ -39,8 +39,8 @@ export const testimonials = (o) => {
     <div class="section-head">
       <p class="caption t-b2m" data-reveal="up">${esc(o.eyebrow)}</p>
       <div class="section-head__title testis__title">
-        <h2 class="t-h1" id="testis-title" data-split>${esc(o.title)}<br><span class="t-h1-serif">${esc(o.serif)}</span></h2>
-        <p class="section-head__sub t-b1" data-reveal="sub">${esc(o.sub)}</p>
+        <h2 class="t-h1" id="testis-title" data-split>${esc(o.title)}${ifText(o.serif, (text) => `<br><span class="t-h1-serif">${esc(text)}</span>`)}</h2>${ifText(o.sub, (text) => `
+        <p class="section-head__sub t-b1" data-reveal="sub">${esc(text)}</p>`)}
       </div>
     </div>
     <ul class="testis__list" data-testis-list>${items.join('')}
@@ -55,7 +55,7 @@ export const cta = (c, site) => `
 <section class="cta" aria-labelledby="cta-title" data-cta>
   <div class="photo-bg" data-bg>${img(c.image, { w: 2000, h: 1300 })}</div>
   <div class="pad" style="height:100%"><div class="container cta__wrap">
-    <h2 class="cta__title t-display" id="cta-title" data-split="manual">${esc(c.title)}${c.titleSerif ? ` <span class="t-display-serif">${esc(c.titleSerif)}</span>` : ''}</h2>
+    <h2 class="cta__title t-display" id="cta-title" data-split="manual">${esc(c.title)}${ifText(c.titleSerif, (text) => ` <span class="t-display-serif">${esc(text)}</span>`)}</h2>
     <div class="cta__bottom">
       <p class="t-b1" data-reveal="rise" data-cta-text>${esc(c.text)}</p>
       ${bookBtn({ label: site.bookLabel, attrs: ' data-reveal="rise" data-cta-btn' })}

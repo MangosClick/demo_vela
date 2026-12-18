@@ -6,5 +6,7 @@ node_modules/
 # Build output: generated from content/ on every deploy, never committed
 dist/
 dist.tmp-*/
+# Left behind only if a finished build could not delete the previous output (the build warns)
+dist.old-*/
 .DS_Store
 Thumbs.db

@@ -1,5 +1,5 @@
 // Page shell: <head>, header + mobile menu, footer, booking dialog, scripts.
-import { esc, escBr, img, roll, bookBtn, btn, icon, wordmark, sprite, telHref, navHref } from './lib.mjs';
+import { esc, escBr, img, ifText, safeImageSrc, roll, bookBtn, btn, icon, wordmark, sprite, telHref, navHref } from './lib.mjs';
 
 const FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Inter+Tight:wght@400;500'
   + '&family=Instrument+Serif:ital@1&family=Playfair+Display:ital@1&display=swap';
@@ -17,6 +17,7 @@ export const head = (site, { seo = {}, preload, siteUrl = '' }) => {
   const title = seo.title || site.seo.title;
   const desc = seo.description || site.seo.description;
   const image = seo.image || site.seo.image;
+  const imageUrl = image ? `${siteUrl.replace(/\/+$/, '')}${safeImageSrc(image)}` : '';
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,13 +27,13 @@ export const head = (site, { seo = {}, preload, siteUrl = '' }) => {
 <meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-${image ? `<meta property="og:image" content="${esc(`${siteUrl.replace(/\/+$/, '')}${image.src}`)}">\n` : ''}<meta name="theme-color" content="#222326">
+${imageUrl ? `<meta property="og:image" content="${esc(imageUrl)}">\n` : ''}<meta name="theme-color" content="#222326">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
-${preload ? `<link rel="preload" as="image" href="${esc(preload)}" fetchpriority="high">\n` : ''}${CSS.map((c) => `<link rel="stylesheet" href="/css/${c}.css">`).join('\n')}
+${preload ? `<link rel="preload" as="image" href="${esc(safeImageSrc({ src: preload }))}" fetchpriority="high">\n` : ''}${CSS.map((c) => `<link rel="stylesheet" href="/css/${c}.css">`).join('\n')}
 ${MOTION_GATE}
 </head>
 <body>
@@ -65,17 +66,15 @@ export const header = (site, { home }) => {
 
 export const footer = (site, { home }) => {
   const link = (label, href) => `<li><a class="footer__link" href="${esc(href)}" data-roll>${roll(label)}</a></li>`;
-  const note = site.footerNote
-    ? `
+  const note = ifText(site.footerNote, (text) => `
         <span class="footer__dot" aria-hidden="true"></span>
-        <p>${esc(site.footerNote)}</p>`
-    : '';
+        <p>${esc(text)}</p>`);
   return `
 <footer class="footer">
   <div class="pad"><div class="container footer__wrap">
     <div class="footer__brand">
       <a href="/" aria-label="${esc(site.brand)}, home">${wordmark(site.brand, 'footer__logo')}</a>
-      <p class="t-b1">${esc(site.tagline)}</p>
+      ${ifText(site.tagline, (text) => `<p class="t-b1">${esc(text)}</p>`)}
     </div>
     <div class="footer__nav">
       <nav class="footer__col" aria-label="Footer">
@@ -165,8 +164,8 @@ export const modal = (site, services, team) => {
           </section>
           <section class="bform__step" data-step="3">
             <h2 class="bform__title bform__title--done t-h1" tabindex="-1">${esc(b.confirmTitle)} <span class="t-h1-serif">${esc(b.confirmSerif)}</span></h2>
-            <p class="bform__text t-b1">${escBr(b.confirmText)}</p>${b.demoNote ? `
-            <p class="bform__text t-cap">${esc(b.demoNote)}</p>` : ''}
+            <p class="bform__text t-b1">${escBr(b.confirmText)}</p>${ifText(b.demoNote, (text) => `
+            <p class="bform__text t-cap">${esc(text)}</p>`)}
             <div class="bform__footer">
               <div class="bform__contact">
                 <p class="bform__contact-title">${icon('help')}${esc(b.helpTitle)}</p>
